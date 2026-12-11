@@ -42,9 +42,10 @@ export default function ScrollToTopButton(): React.JSX.Element {
       zIndex={100}
       bottom={{ base: isScrollToTopButtonShowing ? 4 : "-100%", md: isScrollToTopButtonShowing ? 8 : "-100%", lg: isScrollToTopButtonShowing ? 12 : "-100%" }}
       right={{ base: 4, md: 8, lg: 12, xl: 16 }}
-      backgroundColor="primary"
+      bgGradient="linear(to-br, #7c3aed, #06b6d4)"
+      boxShadow="glow"
       padding={3}
-      borderRadius="md"
+      borderRadius="full"
       cursor="pointer"
       transition="all 600ms"
       aria-label="Scroll To Top Of Section Button"

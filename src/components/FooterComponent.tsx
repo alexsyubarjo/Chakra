@@ -20,7 +20,20 @@ export default function FooterComponent(): React.JSX.Element {
       width="100vw"
       paddingY="16"
       textAlign="center"
-      backgroundColor="primary"
+      position="relative"
+      backgroundColor="card"
+      backdropFilter="blur(16px)"
+      borderTopWidth="1px"
+      borderColor="border"
+      _before={{
+        content: '""',
+        position: "absolute",
+        top: 0,
+        left: "10%",
+        right: "10%",
+        height: "1px",
+        bgGradient: "linear(to-r, transparent, #22d3ee, #a78bfa, #f472b6, transparent)",
+      }}
       transition="all 300ms"
       direction="column"
       alignItems="center"
@@ -35,8 +48,9 @@ export default function FooterComponent(): React.JSX.Element {
         <Text
           as={motion.h3}
           variants={textVariantTransition(1)}
-          color="white"
-          fontWeight="semibold"
+          bgGradient="linear(to-r, #22d3ee, #a78bfa, #f472b6)"
+          backgroundClip="text"
+          fontWeight="bold"
           fontSize="2rem"
           letterSpacing="0.025em"
         >
@@ -47,9 +61,10 @@ export default function FooterComponent(): React.JSX.Element {
         <Text
           as={motion.h4}
           variants={textVariantTransition(1.1)}
-          color="white"
+          color="secondary"
+          fontFamily="mono"
           fontWeight="medium"
-          fontSize="1.4rem"
+          fontSize="1.1rem"
         >
           {divisions[0]}🧑‍💻
         </Text>
@@ -68,11 +83,11 @@ export default function FooterComponent(): React.JSX.Element {
               as={NextLink}
               key={`#${title} - ${index}`}
               href={`#${href}`}
-              color="white"
+              color="text"
               fontWeight="normal"
               fontSize="1rem"
               _hover={{
-                color: "secondary",
+                color: "accent",
                 textDecoration: "none",
               }}
             >
@@ -103,18 +118,18 @@ export default function FooterComponent(): React.JSX.Element {
               <Box
                 as={motion.div}
                 variants={fadeInTransition("up", "tween", index * 0.1, 1.2)}
-                shadow="sm"
                 color="primary"
-                backgroundColor="white"
+                backgroundColor="card"
                 padding="3"
                 borderRadius="xl"
-                border="2px"
-                borderColor="transparent"
+                borderWidth="1px"
+                borderColor="border"
                 transition="all 300ms"
                 _hover={{
-                  color: "white",
-                  borderColor: "white",
-                  backgroundColor: "transparent",
+                  color: "accent",
+                  borderColor: "accent",
+                  boxShadow: "glowCyan",
+                  transform: "translateY(-3px)",
                 }}
               >
                 <SocialMediaIcon />
@@ -128,7 +143,8 @@ export default function FooterComponent(): React.JSX.Element {
       <Text
         as={motion.span}
         variants={textVariantTransition(1.3)}
-        color="white"
+        color="secondary"
+        fontFamily="mono"
         fontSize="12px"
         fontWeight="normal"
       >

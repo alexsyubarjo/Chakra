@@ -1,19 +1,24 @@
 import * as React from "react";
 import Typewriter from "typewriter-effect";
 import { motion } from "framer-motion";
-import { Box, Button, Container, Flex, Grid, GridItem, Show, Text, useColorMode } from "@chakra-ui/react";
-import { BsArrowDown } from "react-icons/bs";
+import { Box, Button, Container, Flex, Grid, GridItem, Show, Text } from "@chakra-ui/react";
+import { keyframes } from "@emotion/react";
+import { BsArrowDown, BsArrowUpRight } from "react-icons/bs";
 import { FaDownload } from "react-icons/fa";
 import { profileData } from "@/constants";
 import { HomeImageBlob, PrimaryButton } from "@/fragments";
-import { colors } from "@/themes";
 import { bouncingAnimation, slideInTransition, staggeredContainer, textVariantTransition, zoomInTransition } from "@/utils";
 import SectionLayout from "@/layouts/SectionLayout";
 
-function HomeSectionComponent(): React.JSX.Element {
-  const { colorMode } = useColorMode();
+const pulse = keyframes`
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+`;
 
-  const { name, divisions, descriptions, pictures, CV } = profileData;
+function HomeSectionComponent(): React.JSX.Element {
+  const { name, divisions, descriptions, pictures, CV, experiences } = profileData;
+
+  const heroStats: { label: string; value: string }[] = experiences.slice(0, 3).map(({ number, title }) => ({ label: title, value: `${number}+` }));
 
   return (
     <Box
@@ -46,24 +51,44 @@ function HomeSectionComponent(): React.JSX.Element {
             alignItems={{ base: "center", lg: "start" }}
             textAlign={{ base: "center", lg: "start" }}
           >
-            <Text
+            <Flex
               as={motion.span}
               variants={textVariantTransition(1.1)}
-              color="secondary"
-              fontWeight="semibold"
-              fontSize="1rem"
+              alignItems="center"
+              columnGap={2}
+              fontFamily="mono"
+              fontSize="0.8rem"
+              color="accent"
+              paddingX={3.5}
+              paddingY={1.5}
+              borderRadius="full"
+              borderWidth="1px"
+              borderColor="border"
+              backgroundColor="card"
+              backdropFilter="blur(12px)"
             >
-              Hi There👋
-            </Text>
+              <Box
+                as="span"
+                width={2}
+                height={2}
+                borderRadius="full"
+                backgroundColor="#22c55e"
+                boxShadow="0 0 10px #22c55e"
+                animation={`${pulse} 1.6s ease-in-out infinite`}
+              />
+              gm 👋 · available for hire
+            </Flex>
 
             <Text
               as={motion.h1}
               variants={textVariantTransition(1.2)}
-              color="primary"
-              fontWeight="semibold"
-              lineHeight="120%"
-              fontSize={{ base: "2.75rem", md: "3rem", lg: "4rem" }}
-              marginTop="1"
+              bgGradient="linear(to-r, #22d3ee, #a78bfa, #f472b6)"
+              backgroundClip="text"
+              fontWeight="bold"
+              letterSpacing="-0.03em"
+              lineHeight="110%"
+              fontSize={{ base: "2.75rem", md: "3.5rem", lg: "4.5rem" }}
+              marginTop="5"
               marginBottom="4"
               maxWidth="85%"
             >
@@ -74,10 +99,19 @@ function HomeSectionComponent(): React.JSX.Element {
               as={motion.h2}
               variants={textVariantTransition(1.3)}
               color="text"
-              fontWeight="semibold"
-              fontSize="1.5rem"
+              fontFamily="mono"
+              fontWeight="medium"
+              fontSize="1.25rem"
               marginBottom="6"
+              display="flex"
+              columnGap={2}
             >
+              <Box
+                as="span"
+                color="accent"
+              >
+                &gt;
+              </Box>
               <Typewriter options={{ strings: divisions, autoStart: true, loop: true }} />
             </Text>
 
@@ -93,9 +127,12 @@ function HomeSectionComponent(): React.JSX.Element {
               {descriptions[0]}
             </Text>
 
-            <Box
+            <Flex
               as={motion.div}
               variants={zoomInTransition(1.5, 0.75)}
+              wrap="wrap"
+              gap={4}
+              justifyContent={{ base: "center", lg: "start" }}
             >
               <PrimaryButton
                 href={CV}
@@ -111,7 +148,54 @@ function HomeSectionComponent(): React.JSX.Element {
               >
                 Download CV
               </PrimaryButton>
-            </Box>
+
+              <PrimaryButton
+                href="/#portfolio"
+                variant="outline"
+                size="xl"
+                paddingY="4"
+                paddingX={{ base: "8", lg: "10" }}
+                rightIcon={<BsArrowUpRight />}
+              >
+                Explore Work
+              </PrimaryButton>
+            </Flex>
+
+            {/* On-chain style stats */}
+            <Flex
+              as={motion.div}
+              variants={zoomInTransition(1.6, 0.75)}
+              marginTop={10}
+              columnGap={{ base: 6, md: 10 }}
+              fontFamily="mono"
+            >
+              {heroStats.map(
+                ({ label, value }): React.ReactNode => (
+                  <Flex
+                    key={label}
+                    direction="column"
+                    rowGap={1}
+                  >
+                    <Text
+                      fontSize="1.5rem"
+                      fontWeight="bold"
+                      color="text"
+                    >
+                      {value}
+                    </Text>
+                    <Text
+                      fontSize="0.7rem"
+                      letterSpacing="0.12em"
+                      textTransform="uppercase"
+                      color="secondary"
+                      maxWidth="9rem"
+                    >
+                      {label}
+                    </Text>
+                  </Flex>
+                )
+              )}
+            </Flex>
           </GridItem>
 
           {/* Home Section Profile Image */}
@@ -123,10 +207,7 @@ function HomeSectionComponent(): React.JSX.Element {
             justifyContent="center"
             alignItems="center"
           >
-            <HomeImageBlob
-              image={pictures[0]}
-              fill={colorMode === "light" ? colors.primary.default! : colors.primary._dark!}
-            />
+            <HomeImageBlob image={pictures[0]} />
           </GridItem>
         </Grid>
 
@@ -147,13 +228,16 @@ function HomeSectionComponent(): React.JSX.Element {
               as="a"
               href="/#about"
               variant="link"
-              color="text"
-              rightIcon={<BsArrowDown fontSize="1.25rem" />}
+              color="secondary"
+              fontFamily="mono"
+              fontWeight="normal"
+              fontSize="0.85rem"
+              rightIcon={<BsArrowDown fontSize="1.1rem" />}
               _hover={{
-                color: "primary",
+                color: "accent",
               }}
             >
-              Scroll Down For More
+              scroll_to_explore()
             </Button>
           </Flex>
         </Show>

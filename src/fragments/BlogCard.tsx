@@ -18,11 +18,13 @@ export default function BlogCard({ slug, title, description, thumbnailImage, cat
   return (
     <Card
       backgroundColor="card"
-      shadow="lg"
+      backdropFilter="blur(16px)"
+      borderWidth="1px"
+      borderColor="border"
       role="group"
       transition="all 300ms"
       _hover={{
-        shadow: "2xl",
+        boxShadow: "glow",
       }}
     >
       <CardBody

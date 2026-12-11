@@ -101,7 +101,7 @@ function ContactSectionComponent(): React.JSX.Element {
             backgroundColor="background"
             paddingX={4}
           >
-            <Text>Or</Text>
+            <Text fontFamily="mono" color="secondary">or</Text>
           </AbsoluteCenter>
         </Box>
 
@@ -131,17 +131,19 @@ function ContactSectionComponent(): React.JSX.Element {
                       <Input
                         id="first_name"
                         placeholder="Your First Name. Example: John"
-                        borderWidth="2px"
+                        borderWidth="1px"
                         paddingY={8}
                         paddingX={4}
-                        borderColor="primary"
-                        borderRadius={4}
+                        borderColor="border"
+                        backgroundColor="card"
+                        focusBorderColor="accent"
+                        borderRadius="xl"
                         outline="none"
                         _placeholder={{
                           color: "secondary",
                         }}
                         _hover={{
-                          borderColor: "primary",
+                          borderColor: "accent",
                         }}
                         _invalid={{
                           borderColor: "red.300",
@@ -168,16 +170,18 @@ function ContactSectionComponent(): React.JSX.Element {
                       <Input
                         id="last_name"
                         placeholder="Your Last Name. Example: Doe"
-                        borderWidth="2px"
+                        borderWidth="1px"
                         paddingY={8}
                         paddingX={4}
-                        borderColor="primary"
-                        borderRadius={4}
+                        borderColor="border"
+                        backgroundColor="card"
+                        focusBorderColor="accent"
+                        borderRadius="xl"
                         _placeholder={{
                           color: "secondary",
                         }}
                         _hover={{
-                          borderColor: "primary",
+                          borderColor: "accent",
                         }}
                         _invalid={{
                           borderColor: "red.300",
@@ -204,17 +208,19 @@ function ContactSectionComponent(): React.JSX.Element {
                       <Input
                         id="email"
                         placeholder="Your Email. Example: johndoe@gmail.com"
-                        borderWidth="2px"
+                        borderWidth="1px"
                         paddingY={8}
                         paddingX={4}
-                        borderColor="primary"
-                        borderRadius={4}
+                        borderColor="border"
+                        backgroundColor="card"
+                        focusBorderColor="accent"
+                        borderRadius="xl"
                         type="email"
                         _placeholder={{
                           color: "secondary",
                         }}
                         _hover={{
-                          borderColor: "primary",
+                          borderColor: "accent",
                         }}
                         _invalid={{
                           borderColor: "red.300",
@@ -241,16 +247,18 @@ function ContactSectionComponent(): React.JSX.Element {
                       <Input
                         id="subject"
                         placeholder="Your Subject. Example: Hey, I Wanna Collaborate"
-                        borderWidth="2px"
+                        borderWidth="1px"
                         paddingY={8}
                         paddingX={4}
-                        borderColor="primary"
-                        borderRadius={4}
+                        borderColor="border"
+                        backgroundColor="card"
+                        focusBorderColor="accent"
+                        borderRadius="xl"
                         _placeholder={{
                           color: "secondary",
                         }}
                         _hover={{
-                          borderColor: "primary",
+                          borderColor: "accent",
                         }}
                         _invalid={{
                           borderColor: "red.300",
@@ -278,17 +286,19 @@ function ContactSectionComponent(): React.JSX.Element {
                       <Textarea
                         id="message"
                         placeholder="Your Message. Example: Hi, I want to collaborate with you on a new project..."
-                        borderWidth="2px"
+                        borderWidth="1px"
                         paddingY={8}
                         paddingX={4}
-                        borderColor="primary"
-                        borderRadius={4}
+                        borderColor="border"
+                        backgroundColor="card"
+                        focusBorderColor="accent"
+                        borderRadius="xl"
                         minHeight="10rem"
                         _placeholder={{
                           color: "secondary",
                         }}
                         _hover={{
-                          borderColor: "primary",
+                          borderColor: "accent",
                         }}
                         _invalid={{
                           borderColor: "red.300",
@@ -312,6 +322,8 @@ function ContactSectionComponent(): React.JSX.Element {
               >
                 <PrimaryButton
                   type="submit"
+                  variant="solid"
+                  paddingX={8}
                   isLoading={isSubmitting}
                   isDisabled={!isValid || isSubmitting}
                   rightIcon={<FaPaperPlane />}

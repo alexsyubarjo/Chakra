@@ -1,6 +1,6 @@
   import * as React from "react";
 import { Image } from "@chakra-ui/react";
-import { Badge, Box, Button, Flex, Heading, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Text, useColorMode, Skeleton } from "@chakra-ui/react";
+import { Badge, Box, Button, Flex, Heading, Modal, ModalBody, ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalOverlay, Text, Skeleton } from "@chakra-ui/react";
 import { BsGithub } from "react-icons/bs";
 import type { Portfolio } from "@/types";
 
@@ -13,7 +13,6 @@ type ModalProps = {
 type PortfolioModalProps = Portfolio & ModalProps;
 
 export default function PortfolioModal({ title, imageThumbnail, description, repositoryURL, techStack, isOpen, onClose }: PortfolioModalProps): React.JSX.Element {
-  const { colorMode } = useColorMode();
 
   return (
     <Modal
@@ -102,16 +101,17 @@ export default function PortfolioModal({ title, imageThumbnail, description, rep
           <Button
             as="a"
             href={repositoryURL}
-            colorScheme="white"
             variant="outline"
-            borderWidth="2px"
+            borderWidth="1px"
+            borderRadius="full"
             target="_blank"
             transition="all 300ms"
             leftIcon={<BsGithub />}
-            borderColor={colorMode === "light" ? "black" : "white"}
+            borderColor="border"
             _hover={{
-              backgroundColor: colorMode === "light" ? "black" : "white",
-              color: colorMode === "light" ? "white" : "black",
+              borderColor: "accent",
+              color: "accent",
+              boxShadow: "glowCyan",
             }}
           >
             
@@ -120,8 +120,10 @@ export default function PortfolioModal({ title, imageThumbnail, description, rep
           <Button
             onClick={onClose}
             variant="solid"
-            backgroundColor="red.500"
+            borderRadius="full"
+            bgGradient="linear(to-r, #7c3aed, #06b6d4)"
             color="white"
+            _hover={{ boxShadow: "glow" }}
           >
             Close
           </Button>

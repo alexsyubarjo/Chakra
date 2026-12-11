@@ -1,38 +1,36 @@
 import * as React from "react";
 import Link from "next/link";
-import { Button, type ButtonProps, type LinkProps, type SystemStyleObject } from "@chakra-ui/react";
+import { Button, type ButtonProps, type LinkProps } from "@chakra-ui/react";
 
 type PrimaryButtonProps = ButtonProps & LinkProps;
 
 export default function PrimaryButton({ variant, href, children, ...props }: PrimaryButtonProps): React.JSX.Element {
-  const setButtonStyleBasedOnVariant = (solidVariantStyle: string, outlinedVariantStyle: string): string => {
-    return variant === "solid" ? solidVariantStyle : outlinedVariantStyle;
-  };
-
-  const setButtonHoverStyleBasedOnVariant = (solidVariantHoverStyle: SystemStyleObject, outlinedVariantHoverStyle: SystemStyleObject): SystemStyleObject => {
-    return variant === "solid" ? solidVariantHoverStyle : outlinedVariantHoverStyle;
-  };
+  const isSolid: boolean = variant === "solid";
 
   return (
     <Button
       as={href ? Link : "button"}
       href={href}
       variant={variant}
-      border="2px"
-      fontWeight="medium"
-      color={setButtonStyleBasedOnVariant("white", "primary")}
-      borderColor={setButtonStyleBasedOnVariant("transparent", "primary")}
-      backgroundColor={setButtonStyleBasedOnVariant("primary", "transparent")}
+      position="relative"
+      fontWeight="semibold"
+      letterSpacing="0.01em"
+      borderRadius="full"
+      color={isSolid ? "white" : "text"}
+      border="1px solid"
+      borderColor={isSolid ? "transparent" : "border"}
+      bgGradient={isSolid ? "linear(to-r, #7c3aed, #a855f7, #06b6d4)" : undefined}
+      backgroundColor={isSolid ? undefined : "card"}
+      backgroundSize="140% 100%"
+      backdropFilter="blur(12px)"
+      boxShadow={isSolid ? "glow" : "none"}
       transition="all 300ms"
-      _hover={setButtonHoverStyleBasedOnVariant(
-        {
-          backgroundColor: "blue.800",
-        },
-        {
-          color: "white",
-          backgroundColor: "primary",
-        }
-      )}
+      _hover={
+        isSolid
+          ? { backgroundPosition: "100% 0", transform: "translateY(-2px)", boxShadow: "glowCyan" }
+          : { borderColor: "accent", color: "accent", transform: "translateY(-2px)", boxShadow: "glowCyan" }
+      }
+      _active={{ transform: "translateY(0)" }}
       {...props}
     >
       {children}

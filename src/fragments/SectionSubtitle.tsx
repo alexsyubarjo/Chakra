@@ -7,8 +7,15 @@ export default function SectionSubtitle({ children, ...props }: SectionSubtitleP
   return (
     <Heading
       as="h3"
-      color="primary"
+      color="text"
+      letterSpacing="-0.01em"
       textAlign={{ base: "center", lg: "start" }}
+      _before={{
+        content: '"// "',
+        fontFamily: "mono",
+        color: "accent",
+        fontWeight: "normal",
+      }}
       {...props}
     >
       {children}

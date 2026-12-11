@@ -38,7 +38,9 @@ function SkillsSectionComponent(): React.JSX.Element {
             as={motion.div}
             variants={fadeInTransition("right", "tween", 0, 1)}
             backgroundColor="card"
-            shadow="lg"
+            backdropFilter="blur(16px)"
+            borderWidth="1px"
+            borderColor="border"
             borderRadius="lg"
             padding={10}
             width={{ base: "90%", lg: "100%" }}
@@ -46,7 +48,7 @@ function SkillsSectionComponent(): React.JSX.Element {
             order={{ base: 2, lg: 1 }}
             transition="all 300ms"
             _hover={{
-              shadow: "2xl",
+              boxShadow: "glow",
             }}
           >
             {/* Skills Section Tech Stack & Tools Tabs */}

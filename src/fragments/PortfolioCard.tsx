@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Badge, Box, ButtonGroup, Card, CardBody, CardFooter, Center, Flex, Heading, Image, Link, Skeleton, Text, useColorMode } from "@chakra-ui/react";
+import { Badge, Box, ButtonGroup, Card, CardBody, CardFooter, Center, Flex, Heading, Image, Link, Skeleton, Text } from "@chakra-ui/react";
 import { BsFillEyeFill } from "react-icons/bs";
 import { FaGithub } from "react-icons/fa";
 import { truncateList } from "@/utils";
@@ -9,18 +9,17 @@ import type { Portfolio, TechStack } from "@/types";
 type PortfolioCardProps = Portfolio;
 
 export default function PortfolioCard({ title, imageThumbnail, description, livePreviewURL, repositoryURL, techStack }: PortfolioCardProps): React.JSX.Element {
-  const { colorMode } = useColorMode();
-
   const truncatedTechStackList: TechStack[] = truncateList(techStack, 0, 3);
 
   return (
     <Card
-      backgroundColor="card"
       transition="all 300ms"
       role="group"
-      shadow="md"
+      overflow="hidden"
       _hover={{
-        shadow: "xl",
+        borderColor: "primary",
+        boxShadow: "glow",
+        transform: "translateY(-6px)",
       }}
     >
       <CardBody
@@ -29,10 +28,10 @@ export default function PortfolioCard({ title, imageThumbnail, description, live
         rowGap={4}
       >
         <Box
-          borderRadius="md"
+          borderRadius="xl"
           overflow="hidden"
-          borderWidth="1.5px"
-          borderColor="secondary"
+          borderWidth="1px"
+          borderColor="border"
           position="relative"
         >
           <Box
@@ -41,8 +40,8 @@ export default function PortfolioCard({ title, imageThumbnail, description, live
             position="absolute"
             top="-100%"
             left={0}
-            backgroundColor="rgba(255, 255, 255, 0.1)"
-            backdropFilter="blur(1.25rem)"
+            bgGradient="linear(to-br, rgba(124,58,237,0.45), rgba(6,182,212,0.35))"
+            backdropFilter="blur(0.75rem)"
             transition="all 300ms"
             _groupHover={{
               top: 0,
@@ -84,8 +83,9 @@ export default function PortfolioCard({ title, imageThumbnail, description, live
           size="md"
           fontSize="1.5rem"
           transition="all 300ms"
+          letterSpacing="-0.01em"
           _hover={{
-            color: "primary",
+            color: "accent",
             textDecoration: "none",
           }}
         >
@@ -119,7 +119,12 @@ export default function PortfolioCard({ title, imageThumbnail, description, live
           )}
         </Flex>
 
-        <Text noOfLines={2}>{description}</Text>
+        <Text
+          noOfLines={2}
+          color="secondary"
+        >
+          {description}
+        </Text>
       </CardBody>
 
       <CardFooter>
@@ -128,12 +133,7 @@ export default function PortfolioCard({ title, imageThumbnail, description, live
             href={livePreviewURL}
             variant="solid"
             target="_blank"
-            paddingX={{ base: 2 }}
-            _hover={{
-              borderColor: "text",
-              backgroundColor: "text",
-              color: colorMode === "dark" ? "primary" : "white",
-            }}
+            paddingX={{ base: 5 }}
             rightIcon={<BsFillEyeFill />}
           >
             Preview

@@ -12,15 +12,13 @@ export default function ContactCard({ title, contactVia, contactLink, cardIcon }
       href={contactLink}
       target="_blank"
       aria-label="Contact Card"
-      backgroundColor="card"
-      borderBottomWidth="2px"
-      borderBottomColor="primary"
       role="group"
       aria-roledescription="group"
       transition="all 300ms"
-      shadow="lg"
       _hover={{
-        shadow: "2xl",
+        borderColor: "accent",
+        boxShadow: "glowCyan",
+        transform: "translateY(-4px)",
       }}
     >
       <CardBody
@@ -28,20 +26,28 @@ export default function ContactCard({ title, contactVia, contactLink, cardIcon }
         alignItems="center"
         gap={6}
       >
-        <Image
-          src={cardIcon}
-          alt="Contact Card Icon"
-          boxSize={12}
-          objectFit="contain"
+        <Flex
+          padding={3}
+          borderRadius="xl"
+          borderWidth="1px"
+          borderColor="border"
+          backgroundColor="rgba(167,139,250,0.08)"
           transition="all 300ms"
           _groupHover={{
-            transform: "translateY(-0.75rem)",
+            transform: "rotate(-8deg) scale(1.05)",
           }}
-        />
+        >
+          <Image
+            src={cardIcon}
+            alt="Contact Card Icon"
+            boxSize={10}
+            objectFit="contain"
+          />
+        </Flex>
 
         <Flex
           direction="column"
-          rowGap={2}
+          rowGap={1.5}
         >
           <Heading size="md">{title}</Heading>
           <Text
@@ -52,11 +58,11 @@ export default function ContactCard({ title, contactVia, contactLink, cardIcon }
             {contactVia}
           </Text>
           <Text
-            color="primary"
-            fontWeight="semibold"
-            fontSize={{ base: "0.8em", md: "0.9em" }}
+            color="accent"
+            fontFamily="mono"
+            fontSize={{ base: "0.75em", md: "0.8em" }}
           >
-            Send Me A Message
+            sendMessage() →
           </Text>
         </Flex>
       </CardBody>

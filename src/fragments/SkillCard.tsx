@@ -18,16 +18,21 @@ export default function SkillCard({ skillIcon, title, level, description }: Skil
         direction="column"
         rowGap={3}
         alignItems="center"
+        role="group"
       >
         <Box
+          position="relative"
           padding={5}
-          borderRadius="full"
+          borderRadius="xl"
           backgroundColor="card"
-          shadow="md"
+          backdropFilter="blur(12px)"
+          borderWidth="1px"
+          borderColor="border"
           transition="all 300ms"
-          _hover={{
+          _groupHover={{
             transform: "translateY(-0.5rem)",
-            shadow: "xl",
+            borderColor: "accent",
+            boxShadow: "glowCyan",
           }}
         >
           <Image
@@ -46,7 +51,17 @@ export default function SkillCard({ skillIcon, title, level, description }: Skil
           {title}
         </Text>
 
-        <Text color="secondary">{level}</Text>
+        <Text
+          fontFamily="mono"
+          fontSize="xs"
+          color="accent"
+          paddingX={2}
+          borderRadius="full"
+          borderWidth="1px"
+          borderColor="border"
+        >
+          {level}
+        </Text>
       </Flex>
     </Tooltip>
   );

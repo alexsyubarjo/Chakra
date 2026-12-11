@@ -56,7 +56,9 @@ function EducationSectionComponent(): React.JSX.Element {
           {/* Education Section Educations & Awards Content */}
           <GridItem
             backgroundColor="card"
-            shadow="lg"
+            backdropFilter="blur(16px)"
+            borderWidth="1px"
+            borderColor="border"
             borderRadius="lg"
             padding={10}
             width={{ base: "90%", lg: "100%" }}
@@ -64,7 +66,7 @@ function EducationSectionComponent(): React.JSX.Element {
             order={{ base: 2, lg: 1 }}
             transition="all 300ms"
             _hover={{
-              shadow: "2xl",
+              boxShadow: "glow",
             }}
           >
             <Grid
@@ -80,7 +82,8 @@ function EducationSectionComponent(): React.JSX.Element {
               >
                 <Badge
                   color="white"
-                  backgroundColor="primary"
+                  bgGradient="linear(to-r, #7c3aed, #06b6d4)"
+                  borderWidth={0}
                   padding={2}
                   display="inline-flex"
                   flexDirection="row"
@@ -113,7 +116,8 @@ function EducationSectionComponent(): React.JSX.Element {
               >
                 <Badge
                   color="white"
-                  backgroundColor="primary"
+                  bgGradient="linear(to-r, #7c3aed, #06b6d4)"
+                  borderWidth={0}
                   paddingY={2}
                   paddingX={4}
                   display="inline-flex"

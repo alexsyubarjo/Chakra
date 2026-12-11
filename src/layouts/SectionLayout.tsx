@@ -38,24 +38,19 @@ export default function SectionLayout(MainSection: React.FunctionComponent, acti
                   <Box
                     as={motion.div}
                     variants={fadeInTransition("right", "tween", index * 0.1, 0.85)}
-                    shadow="lg"
                     color="primary"
-                    backgroundColor="background"
+                    backgroundColor="card"
+                    backdropFilter="blur(12px)"
                     padding="3"
                     borderRadius="full"
-                    borderColor="transparent"
+                    borderWidth="1px"
+                    borderColor="border"
                     transition="all 300ms"
                     _hover={{
-                      color: "white",
-                      backgroundColor: "primary",
+                      color: "accent",
+                      borderColor: "accent",
+                      boxShadow: "glowCyan",
                       transform: "translateY(-0.25rem)",
-                    }}
-                    _dark={{
-                      _hover: {
-                        color: "primary",
-                        backgroundColor: "white",
-                        transform: "translateY(-0.25rem)",
-                      },
                     }}
                   >
                     <SocialMediaIcon />
@@ -98,9 +93,11 @@ export default function SectionLayout(MainSection: React.FunctionComponent, acti
                       as={motion.div}
                       variants={fadeInTransition("left", "tween", 0.2, 0.5)}
                       width={2}
-                      height={2}
+                      height={activeSectionIndicator === href ? 6 : 2}
                       borderRadius="full"
-                      backgroundColor={activeSectionIndicator === href ? "primary" : "secondary"}
+                      bgGradient={activeSectionIndicator === href ? "linear(to-b, #22d3ee, #a78bfa)" : undefined}
+                      backgroundColor={activeSectionIndicator === href ? undefined : "border"}
+                      boxShadow={activeSectionIndicator === href ? "0 0 12px rgba(34,211,238,0.8)" : "none"}
                       transition="all 300ms"
                     />
                   </Link>

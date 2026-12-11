@@ -25,17 +25,26 @@ export default function GetInTouchComponent(): React.JSX.Element {
       <Box
         as={motion.div}
         variants={slideInTransition("right", "tween", 0, 0.5)}
-        backgroundColor="background"
-        shadow="lg"
-        borderRadius="0.5rem"
+        backgroundColor="card"
+        backdropFilter="blur(16px)"
+        borderWidth="1px"
+        borderColor="border"
+        borderRadius="2xl"
         width="full"
-        borderBottom="4px"
-        borderColor="primary"
+        position="relative"
+        overflow="hidden"
+        _before={{
+          content: '""',
+          position: "absolute",
+          inset: 0,
+          bgGradient: "linear(120deg, rgba(124,58,237,0.18), transparent 40%, rgba(34,211,238,0.15))",
+          pointerEvents: "none",
+        }}
         paddingY="3rem"
         paddingX="5rem"
         transition="all 300ms"
         _hover={{
-          shadow: "2xl",
+          boxShadow: "glow",
         }}
       >
         {/* Get In Touch Content Container */}

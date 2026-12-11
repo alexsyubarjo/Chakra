@@ -26,7 +26,7 @@ export default function MobileHeaderComponent({ isOpen, onClose, activeHref }: M
         >
           <DrawerCloseButton
             size="lg"
-            color="red"
+            color="accent"
           />
           <DrawerHeader />
           <DrawerBody>
@@ -50,7 +50,8 @@ export default function MobileHeaderComponent({ isOpen, onClose, activeHref }: M
                       href={`/#${href}`}
                       color={href === activeHref ? "primary" : "text"}
                       fontWeight="medium"
-                      fontSize={{ base: "1rem", md: "1.25rem" }}
+                      fontFamily="mono"
+                      fontSize={{ base: "1.1rem", md: "1.35rem" }}
                       _hover={{
                         color: "primary",
                         textDecoration: "none",

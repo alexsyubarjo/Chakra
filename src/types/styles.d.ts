@@ -1,3 +1,3 @@
 export interface Styles {
-  global?: object;
+  global?: object | ((props: any) => object);
 }

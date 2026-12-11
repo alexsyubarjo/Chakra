@@ -1,10 +1,10 @@
 import * as React from "react";
 import { motion } from "framer-motion";
-import { Box, Container, Flex, Hide, Show, useColorMode, useDisclosure, useMediaQuery, Link } from "@chakra-ui/react";
+import { Box, Container, Flex, Hide, Show, useColorMode, useDisclosure, Link } from "@chakra-ui/react";
 import { HiMenu } from "react-icons/hi";
-import { IoClose } from "react-icons/io5";
+import { IoClose, IoWalletOutline } from "react-icons/io5";
 import { navigationLinkList, profileData } from "@/constants";
-import { ThemeToggleButton } from "@/fragments";
+import { PrimaryButton, ThemeToggleButton } from "@/fragments";
 import { staggeredContainer, fadeInTransition } from "@/utils";
 import { useIntersectionObserver, useWindowOnEvent } from "@/hooks";
 import MobileHeaderComponent from "./MobileHeaderComponent";
@@ -12,7 +12,6 @@ import MobileHeaderComponent from "./MobileHeaderComponent";
 export default function HeaderComponent(): React.JSX.Element {
   const [isScrolled, setIsScrolled] = React.useState<boolean>(false);
   const [activeNavigationLink, setActiveNavigationLink] = React.useState<string>("home");
-  const [isLargerThanXL] = useMediaQuery("(min-width: 1280px)");
   const { isOpen, onClose, onOpen, onToggle } = useDisclosure();
   const { colorMode, toggleColorMode } = useColorMode();
 
@@ -34,13 +33,15 @@ export default function HeaderComponent(): React.JSX.Element {
         whileInView="show"
         initial="hidden"
         width="100vw"
-        shadow={isScrolled ? "lg" : "none"}
         top={0}
         left={0}
         right={0}
         zIndex={100}
         position="fixed"
-        backgroundColor={isScrolled ? "background" : "transparent"}
+        backgroundColor={isScrolled ? "card" : "transparent"}
+        backdropFilter={isScrolled ? "blur(18px) saturate(160%)" : "none"}
+        borderBottomWidth="1px"
+        borderColor={isScrolled ? "border" : "transparent"}
         transition="all 300ms"
       >
         {/* Header Container */}
@@ -63,14 +64,39 @@ export default function HeaderComponent(): React.JSX.Element {
             {/* Header Logo */}
             <Link
               href="/"
-              color="primary"
-              fontWeight="semibold"
-              fontSize={{ base: "2.5rem", xl: "1.5rem" }}
+              display="flex"
+              alignItems="center"
+              columnGap={3}
+              fontWeight="bold"
+              fontSize={{ base: "1.5rem", xl: "1.35rem" }}
+              letterSpacing="-0.02em"
               _hover={{
                 textDecoration: "none",
               }}
             >
-              {isLargerThanXL ? name : "NP"}
+              <Box
+                width={9}
+                height={9}
+                display="grid"
+                placeItems="center"
+                fontFamily="mono"
+                fontSize="0.9rem"
+                color="white"
+                bgGradient="linear(135deg, #22d3ee, #7c3aed, #f472b6)"
+                clipPath="polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0% 50%)"
+              >
+                NP
+              </Box>
+              {(
+                <Box
+                  as="span"
+                  display={{ base: "none", "2xl": "inline" }}
+                  bgGradient="linear(to-r, #22d3ee, #a78bfa, #f472b6)"
+                  backgroundClip="text"
+                >
+                  {name}
+                </Box>
+              )}
             </Link>
 
             {/* Theme Toggle Button (Small Devices) */}
@@ -90,7 +116,13 @@ export default function HeaderComponent(): React.JSX.Element {
             <Show above="xl">
               <Flex
                 alignItems="center"
-                columnGap="12"
+                columnGap="1"
+                padding="1.5"
+                borderRadius="full"
+                backgroundColor="card"
+                backdropFilter="blur(16px)"
+                borderWidth="1px"
+                borderColor="border"
                 className="navigation-list"
               >
                 {navigationLinkList.map(
@@ -98,13 +130,17 @@ export default function HeaderComponent(): React.JSX.Element {
                     <Link
                       key={`#${title} - ${index}`}
                       href={`/#${href}`}
-                      color={activeNavigationLink === href ? "primary" : "text"}
+                      color={activeNavigationLink === href ? "white" : "secondary"}
                       fontWeight="medium"
-                      fontSize="1rem"
-                      borderBottom="2px"
-                      borderBottomColor={activeNavigationLink === href ? "primary" : "transparent"}
+                      fontSize="0.9rem"
+                      paddingX={4}
+                      paddingY={1.5}
+                      borderRadius="full"
+                      bgGradient={activeNavigationLink === href ? "linear(to-r, #7c3aed, #06b6d4)" : undefined}
+                      boxShadow={activeNavigationLink === href ? "glow" : "none"}
+                      transition="all 250ms"
                       _hover={{
-                        color: "primary",
+                        color: activeNavigationLink === href ? "white" : "text",
                         textDecoration: "none",
                       }}
                     >
@@ -115,12 +151,22 @@ export default function HeaderComponent(): React.JSX.Element {
               </Flex>
             </Show>
 
-            {/* Theme Toggle Button (Large Devices) */}
+            {/* Theme Toggle Button + Connect (Large Devices) */}
             <Show above="xl">
               <Flex
                 justifyContent="center"
                 alignItems="center"
+                columnGap={3}
               >
+                <PrimaryButton
+                  href="/#contact"
+                  variant="solid"
+                  size="md"
+                  paddingX={6}
+                  leftIcon={<IoWalletOutline />}
+                >
+                  Connect
+                </PrimaryButton>
                 <ThemeToggleButton
                   colorMode={colorMode}
                   toggleColorMode={toggleColorMode}
@@ -134,9 +180,10 @@ export default function HeaderComponent(): React.JSX.Element {
                 as="button"
                 aria-label="Mobile Navigation Bar Toggle Button"
                 color="white"
-                padding="4"
-                borderRadius="md"
-                backgroundColor="primary"
+                padding="3.5"
+                borderRadius="full"
+                bgGradient="linear(to-br, #7c3aed, #06b6d4)"
+                boxShadow="glow"
                 display="flex"
                 justifyContent="center"
                 alignItems="center"

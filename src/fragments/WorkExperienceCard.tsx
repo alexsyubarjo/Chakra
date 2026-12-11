@@ -1,6 +1,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { Box, Flex, Heading, Text } from "@chakra-ui/react";
+import { glassSurface } from "@/themes";
 import type { WorkExperience } from "@/types";
 
 type WorkExperienceCardProps = WorkExperience;
@@ -8,13 +9,21 @@ type WorkExperienceCardProps = WorkExperience;
 export default function WorkExperienceCard({ jobDesk, companyName, years, jobStatus, jobDescription, techStack }: WorkExperienceCardProps): React.JSX.Element {
   return (
     <Box
+      {...glassSurface}
+      position="relative"
+      overflow="hidden"
       height={{ base: "100%", sm: "25rem" }}
-      backgroundColor="card"
-      shadow="2xl"
-      borderRadius="xl"
+      borderRadius="2xl"
       padding={10}
-      borderBottomWidth="2px"
-      borderColor="primary"
+      _before={{
+        content: '""',
+        position: "absolute",
+        top: 0,
+        left: 0,
+        right: 0,
+        height: "2px",
+        bgGradient: "linear(to-r, #22d3ee, #a78bfa, #f472b6)",
+      }}
     >
       <Flex
         direction="column"
@@ -24,7 +33,7 @@ export default function WorkExperienceCard({ jobDesk, companyName, years, jobSta
           direction="column"
           rowGap={2}
         >
-          <Heading>{jobDesk}</Heading>
+          <Heading letterSpacing="-0.02em">{jobDesk}</Heading>
           <Text
             fontWeight="semibold"
             color="primary"
@@ -34,7 +43,7 @@ export default function WorkExperienceCard({ jobDesk, companyName, years, jobSta
             {companyName}{" "}
             <Text
               as="span"
-              color="text"
+              color="secondary"
               fontWeight="medium"
             >
               {" "}
@@ -61,9 +70,20 @@ export default function WorkExperienceCard({ jobDesk, companyName, years, jobSta
           )}
         </Flex>
 
-        <Text color="secondary">Since {years}</Text>
+        <Text
+          fontFamily="mono"
+          fontSize="sm"
+          color="accent"
+        >
+          ⛓ since {years}
+        </Text>
 
-        <Text textAlign="justify">{jobDescription}</Text>
+        <Text
+          textAlign="justify"
+          color="secondary"
+        >
+          {jobDescription}
+        </Text>
       </Flex>
     </Box>
   );
