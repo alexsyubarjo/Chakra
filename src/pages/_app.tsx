@@ -4,12 +4,21 @@ import { RootLayout } from "@/layouts";
 import { chakraThemes } from "@/themes";
 import type { AppProps } from "next/app";
 
-export default function MainApp({ Component, pageProps }: AppProps): React.JSX.Element {
+// Pages that render their own navbar/footer instead of the portfolio layout.
+const STANDALONE_ROUTES: string[] = ["/jcs"];
+
+export default function MainApp({ Component, pageProps, router }: AppProps): React.JSX.Element {
+  const isStandalone: boolean = STANDALONE_ROUTES.includes(router.pathname);
+
   return (
     <ChakraProvider theme={chakraThemes}>
-      <RootLayout>
+      {isStandalone ? (
         <Component {...pageProps} />
-      </RootLayout>
+      ) : (
+        <RootLayout>
+          <Component {...pageProps} />
+        </RootLayout>
+      )}
     </ChakraProvider>
   );
 }
