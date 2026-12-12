@@ -1,7 +1,7 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { Box, Container, Grid, Tab, TabList, TabPanel, TabPanels, Tabs } from "@chakra-ui/react";
-import { SectionDescription, SectionSubtitle, SectionTitle, SkillCard, TerminalWindow } from "@/fragments";
+import { SectionDescription, SectionSubtitle, SectionTitle, SkillCard, TerminalSession, TerminalWindow } from "@/fragments";
 import { skillList, toolList, securityToolList } from "@/constants";
 import { fadeInTransition, staggeredContainer } from "@/utils";
 import SectionLayout from "@/layouts/SectionLayout";
@@ -82,6 +82,10 @@ function SkillsSectionComponent(): React.JSX.Element {
                     meta={`${items.length} items`}
                     bodyProps={{ paddingX: { base: 4, md: 6 }, paddingY: 4 }}
                   >
+                    <TerminalSession
+                      command={`ls -l ~/skills/${label}`}
+                      outputProps={{ marginTop: 3 }}
+                    >
                     <Grid
                       templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }}
                       columnGap={10}
@@ -95,6 +99,7 @@ function SkillsSectionComponent(): React.JSX.Element {
                         )
                       )}
                     </Grid>
+                    </TerminalSession>
                   </TerminalWindow>
                 </TabPanel>
               )

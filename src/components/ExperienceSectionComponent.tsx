@@ -1,7 +1,7 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { Box, Container } from "@chakra-ui/react";
-import { SectionDescription, SectionSubtitle, SectionTitle, TerminalWindow, WorkExperienceCard } from "@/fragments";
+import { SectionDescription, SectionSubtitle, SectionTitle, TerminalSession, TerminalWindow, WorkExperienceCard } from "@/fragments";
 import { workExperienceList } from "@/constants";
 import { fadeInTransition, staggeredContainer } from "@/utils";
 import SectionLayout from "@/layouts/SectionLayout";
@@ -40,6 +40,10 @@ function ExperienceSectionComponent(): React.JSX.Element {
           meta={`${workExperienceList.length} entries`}
           bodyProps={{ padding: { base: 5, md: 8 } }}
         >
+          <TerminalSession
+            command="cat ~/work/history.log"
+            outputProps={{ marginTop: 6 }}
+          >
           {workExperienceList.map(
             (experience, index): React.ReactNode => (
               <WorkExperienceCard
@@ -48,6 +52,7 @@ function ExperienceSectionComponent(): React.JSX.Element {
               />
             )
           )}
+          </TerminalSession>
         </TerminalWindow>
       </Container>
     </Box>

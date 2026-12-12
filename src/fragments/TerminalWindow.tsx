@@ -1,7 +1,8 @@
 import * as React from "react";
 import { Box, Flex, Text, type BoxProps } from "@chakra-ui/react";
 import { keyframes } from "@emotion/react";
-import type { Variants } from "framer-motion";
+import { useInView, type Variants } from "framer-motion";
+import { useTypedSequence } from "@/hooks";
 
 type TerminalWindowProps = BoxProps & {
   variants?: Variants;
@@ -136,5 +137,57 @@ export function TerminalCursor(): React.JSX.Element {
       backgroundColor="text"
       animation={`${blink} 1.1s step-end infinite`}
     />
+  );
+}
+
+type TerminalOutputProps = BoxProps & {
+  isVisible: boolean;
+  children: React.ReactNode;
+};
+
+// Output block of a command. Always rendered (keeps layout and text for SEO),
+// just hidden until the command has "run".
+export function TerminalOutput({ isVisible, children, ...props }: TerminalOutputProps): React.JSX.Element {
+  return (
+    <Box
+      visibility={isVisible ? "visible" : "hidden"}
+      opacity={isVisible ? 1 : 0}
+      transition="opacity 200ms"
+      aria-hidden={!isVisible}
+      {...props}
+    >
+      {children}
+    </Box>
+  );
+}
+
+type TerminalSessionProps = {
+  command: string;
+  path?: string;
+  children: React.ReactNode;
+  outputProps?: BoxProps;
+};
+
+// Types `command` when scrolled into view, then shows its output.
+export function TerminalSession({ command, path, children, outputProps }: TerminalSessionProps): React.JSX.Element {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const isInView: boolean = useInView(ref, { once: true, amount: 0.3 });
+  const commands: string[] = React.useMemo((): string[] => [command], [command]);
+  const { typedText, isTyping, isFinished } = useTypedSequence(commands, { start: isInView, typeSpeed: 40, pauseAfter: 250, startDelay: 150 });
+
+  return (
+    <Box ref={ref}>
+      <TerminalPrompt
+        command={typedText(0)}
+        path={path}
+        cursor={isTyping(0)}
+      />
+      <TerminalOutput
+        isVisible={isFinished(0)}
+        {...outputProps}
+      >
+        {children}
+      </TerminalOutput>
+    </Box>
   );
 }

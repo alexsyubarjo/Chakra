@@ -1,7 +1,7 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { Box, Container, Grid, Text } from "@chakra-ui/react";
-import { AwardListItem, EducationListItem, SectionDescription, SectionSubtitle, SectionTitle, TerminalWindow } from "@/fragments";
+import { AwardListItem, EducationListItem, SectionDescription, SectionSubtitle, SectionTitle, TerminalSession, TerminalWindow } from "@/fragments";
 import { awardList, educationList } from "@/constants";
 import { fadeInTransition, staggeredContainer } from "@/utils";
 import SectionLayout from "@/layouts/SectionLayout";
@@ -44,6 +44,10 @@ function EducationSectionComponent(): React.JSX.Element {
             title="~/education"
             meta={`${educationList.length}`}
           >
+            <TerminalSession
+              command="tree ~/education"
+              outputProps={{ marginTop: 3 }}
+            >
             <Text
               fontSize="sm"
               color="primary"
@@ -62,6 +66,7 @@ function EducationSectionComponent(): React.JSX.Element {
                 />
               )
             )}
+            </TerminalSession>
           </TerminalWindow>
 
           <TerminalWindow
@@ -70,6 +75,10 @@ function EducationSectionComponent(): React.JSX.Element {
             title="~/awards"
             meta={`${awardList.length}`}
           >
+            <TerminalSession
+              command="tree ~/awards"
+              outputProps={{ marginTop: 3 }}
+            >
             <Text
               fontSize="sm"
               color="primary"
@@ -88,6 +97,7 @@ function EducationSectionComponent(): React.JSX.Element {
                 />
               )
             )}
+            </TerminalSession>
           </TerminalWindow>
         </Grid>
       </Container>

@@ -15,6 +15,16 @@ export default function HeaderComponent(): React.JSX.Element {
     setActiveNavigationLink(id);
   });
 
+  // tmux-style clock; set on the client only so server and client markup match.
+  const [clock, setClock] = React.useState<string>("");
+
+  React.useEffect((): (() => void) => {
+    const update = (): void => setClock(new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+    update();
+    const timer = setInterval(update, 1000);
+    return (): void => clearInterval(timer);
+  }, []);
+
   return (
     <React.Fragment>
       <Box
@@ -78,6 +88,17 @@ export default function HeaderComponent(): React.JSX.Element {
             alignItems="center"
             columnGap={3}
           >
+            <Text
+              display={{ base: "none", md: "block" }}
+              fontSize="xs"
+              color="secondary"
+              minWidth="4.5rem"
+              textAlign="right"
+              suppressHydrationWarning
+            >
+              {clock}
+            </Text>
+
             <ThemeToggleButton
               colorMode={colorMode}
               toggleColorMode={toggleColorMode}

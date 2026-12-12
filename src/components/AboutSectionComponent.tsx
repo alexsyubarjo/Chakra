@@ -2,7 +2,7 @@ import * as React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Box, Container, Flex, Grid, GridItem, Text } from "@chakra-ui/react";
-import { AboutExperienceCard, PrimaryButton, SectionTitle, TerminalPrompt, TerminalWindow } from "@/fragments";
+import { AboutExperienceCard, PrimaryButton, SectionTitle, TerminalSession, TerminalWindow } from "@/fragments";
 import { profileData } from "@/constants";
 import { fadeInTransition, staggeredContainer } from "@/utils";
 import SectionLayout from "@/layouts/SectionLayout";
@@ -69,10 +69,10 @@ function AboutSectionComponent(): React.JSX.Element {
               title="README.md"
               bodyProps={{ padding: { base: 5, md: 8 } }}
             >
-              <TerminalPrompt
+              <TerminalSession
                 command="cat README.md"
                 path="~/about"
-              />
+              >
 
               <Text
                 as="h3"
@@ -97,6 +97,7 @@ function AboutSectionComponent(): React.JSX.Element {
               >
                 {descriptions[1]}
               </Text>
+              </TerminalSession>
             </TerminalWindow>
 
             <Grid

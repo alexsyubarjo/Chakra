@@ -3,12 +3,17 @@ import Typewriter from "typewriter-effect";
 import { motion } from "framer-motion";
 import { Box, Container, Flex, Grid, GridItem, Link, Text } from "@chakra-ui/react";
 import { contactCardList, profileData } from "@/constants";
-import { HomeImageBlob, PrimaryButton, TerminalPrompt, TerminalWindow } from "@/fragments";
+import { HomeImageBlob, PrimaryButton, TerminalOutput, TerminalPrompt, TerminalWindow } from "@/fragments";
+import { useTypedSequence } from "@/hooks";
 import { fadeInTransition, staggeredContainer } from "@/utils";
 import SectionLayout from "@/layouts/SectionLayout";
 
+// Commands typed into the hero panes, in order. Index 4 runs in the contact pane.
+const heroCommands: string[] = ["whoami", "cat bio.txt", "cat stats.txt", "ls ./actions", "cat contacts.txt"];
+
 function HomeSectionComponent(): React.JSX.Element {
   const { name, region, divisions, descriptions, pictures, CV, experiences } = profileData;
+  const session = useTypedSequence(heroCommands, { startDelay: 600 });
 
   return (
     <Box
@@ -41,95 +46,144 @@ function HomeSectionComponent(): React.JSX.Element {
               height="100%"
               bodyProps={{ padding: { base: 5, md: 8 }, display: "flex", flexDirection: "column", rowGap: 6 }}
             >
+              {/* 0: whoami */}
               <Box>
-                <TerminalPrompt command="whoami" />
-                <Text
-                  as="h1"
-                  fontSize={{ base: "2.25rem", md: "3rem", lg: "3.5rem" }}
-                  fontWeight="600"
-                  lineHeight="1.1"
-                  letterSpacing="-0.03em"
-                  marginTop={3}
-                >
-                  {name}
-                </Text>
-                <Flex
-                  color="primary"
-                  fontSize={{ base: "1rem", md: "1.125rem" }}
+                <TerminalOutput isVisible={session.step >= 0}>
+                  <TerminalPrompt
+                    command={session.typedText(0)}
+                    cursor={session.isTyping(0)}
+                  />
+                </TerminalOutput>
+                <TerminalOutput isVisible={session.isFinished(0)}>
+                  <Text
+                    as="h1"
+                    fontSize={{ base: "2.25rem", md: "3rem", lg: "3.5rem" }}
+                    fontWeight="600"
+                    lineHeight="1.1"
+                    letterSpacing="-0.03em"
+                    marginTop={3}
+                  >
+                    {name}
+                  </Text>
+                  <Flex
+                    color="primary"
+                    fontSize={{ base: "1rem", md: "1.125rem" }}
+                    marginTop={2}
+                    columnGap={2}
+                    minHeight="1.75em"
+                  >
+                    <Text as="span">&gt;</Text>
+                    {session.isFinished(0) ? <Typewriter options={{ strings: divisions, autoStart: true, loop: true, cursor: "_" }} /> : <Text as="span">{divisions[0]}</Text>}
+                  </Flex>
+                </TerminalOutput>
+              </Box>
+
+              {/* 1: bio */}
+              <Box>
+                <TerminalOutput isVisible={session.step >= 1}>
+                  <TerminalPrompt
+                    command={session.typedText(1)}
+                    cursor={session.isTyping(1)}
+                  />
+                </TerminalOutput>
+                <TerminalOutput isVisible={session.isFinished(1)}>
+                  <Text
+                    color="secondary"
+                    maxWidth="34rem"
+                    marginTop={2}
+                  >
+                    {descriptions[0]}
+                  </Text>
+                </TerminalOutput>
+              </Box>
+
+              {/* 2: stats, real numbers from profile data */}
+              <Box>
+                <TerminalOutput isVisible={session.step >= 2}>
+                  <TerminalPrompt
+                    command={session.typedText(2)}
+                    cursor={session.isTyping(2)}
+                  />
+                </TerminalOutput>
+                <TerminalOutput
+                  isVisible={session.isFinished(2)}
+                  as="dl"
+                  maxWidth="26rem"
+                  fontSize="sm"
                   marginTop={2}
-                  columnGap={2}
                 >
-                  <Text as="span">&gt;</Text>
-                  <Typewriter options={{ strings: divisions, autoStart: true, loop: true, cursor: "_" }} />
-                </Flex>
-              </Box>
-
-              <Text
-                color="secondary"
-                maxWidth="34rem"
-              >
-                {descriptions[0]}
-              </Text>
-
-              {/* Real numbers from profile data, as a dotted-leader table */}
-              <Box
-                as="dl"
-                maxWidth="26rem"
-                fontSize="sm"
-              >
-                {experiences.map(
-                  ({ number, title }): React.ReactNode => (
-                    <Flex
-                      key={title}
-                      alignItems="baseline"
-                      columnGap={2}
-                    >
-                      <Text
-                        as="dt"
-                        color="secondary"
-                        flexShrink={0}
+                  {experiences.map(
+                    ({ number, title }, index): React.ReactNode => (
+                      <Flex
+                        key={title}
+                        alignItems="baseline"
+                        columnGap={2}
+                        opacity={session.isFinished(2) ? 1 : 0}
+                        transition={`opacity 150ms ${index * 120}ms`}
                       >
-                        {title.toLowerCase()}
-                      </Text>
-                      <Box
-                        flex={1}
-                        borderBottom="1px dotted"
-                        borderColor="border"
-                        transform="translateY(-0.3em)"
-                      />
-                      <Text as="dd">{number}+</Text>
-                    </Flex>
-                  )
-                )}
+                        <Text
+                          as="dt"
+                          color="secondary"
+                          flexShrink={0}
+                        >
+                          {title.toLowerCase()}
+                        </Text>
+                        <Box
+                          flex={1}
+                          borderBottom="1px dotted"
+                          borderColor="border"
+                          transform="translateY(-0.3em)"
+                        />
+                        <Text as="dd">{number}+</Text>
+                      </Flex>
+                    )
+                  )}
+                </TerminalOutput>
               </Box>
 
-              <Flex
-                wrap="wrap"
-                gap={3}
+              {/* 3: actions */}
+              <Box>
+                <TerminalOutput isVisible={session.step >= 3}>
+                  <TerminalPrompt
+                    command={session.typedText(3)}
+                    cursor={session.isTyping(3)}
+                  />
+                </TerminalOutput>
+                <TerminalOutput isVisible={session.isFinished(3)}>
+                  <Flex
+                    wrap="wrap"
+                    gap={3}
+                    marginTop={3}
+                  >
+                    <PrimaryButton
+                      href={CV}
+                      target="_blank"
+                      variant="solid"
+                      download
+                    >
+                      download cv
+                    </PrimaryButton>
+
+                    <PrimaryButton
+                      href="/#portfolio"
+                      variant="outline"
+                    >
+                      see projects →
+                    </PrimaryButton>
+                  </Flex>
+                </TerminalOutput>
+              </Box>
+
+              {/* Idle prompt once everything has run */}
+              <TerminalOutput
+                isVisible={session.isDone}
+                marginTop="auto"
               >
-                <PrimaryButton
-                  href={CV}
-                  target="_blank"
-                  variant="solid"
-                  download
-                >
-                  download cv
-                </PrimaryButton>
-
-                <PrimaryButton
-                  href="/#portfolio"
-                  variant="outline"
-                >
-                  see projects →
-                </PrimaryButton>
-              </Flex>
-
-              <Box marginTop="auto">
                 <TerminalPrompt
                   command=""
                   cursor
                 />
-              </Box>
+              </TerminalOutput>
             </TerminalWindow>
           </GridItem>
 
@@ -154,6 +208,16 @@ function HomeSectionComponent(): React.JSX.Element {
               title="contact"
               bodyProps={{ padding: { base: 4, md: 5 } }}
             >
+              <TerminalOutput isVisible={session.step >= 4}>
+                <TerminalPrompt
+                  command={session.typedText(4)}
+                  cursor={session.isTyping(4)}
+                />
+              </TerminalOutput>
+              <TerminalOutput
+                isVisible={session.isFinished(4)}
+                marginTop={3}
+              >
               <Flex
                 direction="column"
                 rowGap={1.5}
@@ -188,6 +252,7 @@ function HomeSectionComponent(): React.JSX.Element {
                   )
                 )}
               </Flex>
+              </TerminalOutput>
             </TerminalWindow>
           </GridItem>
         </Grid>
