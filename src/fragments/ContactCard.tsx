@@ -1,6 +1,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { Card, CardBody, Flex, Heading, Image, Text } from "@chakra-ui/react";
+import { TerminalTitleBar } from "./TerminalWindow";
 import type { ContactCard } from "@/types";
 
 type ContactCardProps = ContactCard;
@@ -14,6 +15,7 @@ export default function ContactCard({ title, contactVia, contactLink, cardIcon }
       aria-label="Contact Card"
       role="group"
       aria-roledescription="group"
+      overflow="hidden"
       transition="all 300ms"
       _hover={{
         borderColor: "accent",
@@ -21,6 +23,8 @@ export default function ContactCard({ title, contactVia, contactLink, cardIcon }
         transform: "translateY(-4px)",
       }}
     >
+      <TerminalTitleBar title={`~/contact/${title.toLowerCase()}`} />
+
       <CardBody
         display="flex"
         alignItems="center"

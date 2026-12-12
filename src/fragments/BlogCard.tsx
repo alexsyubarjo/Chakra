@@ -4,6 +4,7 @@ import { Box, Card, CardBody, CardFooter, Flex, Heading, Image, Text } from "@ch
 import { BiTime } from "react-icons/bi";
 import { BsArrowRight } from "react-icons/bs";
 import PrimaryButton from "./PrimaryButton";
+import { TerminalTitleBar } from "./TerminalWindow";
 import type { Blog } from "@/types";
 
 type BlogCardProps = Blog;
@@ -22,11 +23,14 @@ export default function BlogCard({ slug, title, description, thumbnailImage, cat
       borderWidth="1px"
       borderColor="border"
       role="group"
+      overflow="hidden"
       transition="all 300ms"
       _hover={{
         boxShadow: "glow",
       }}
     >
+      <TerminalTitleBar title={`~/blog/${slug}.md`} />
+
       <CardBody
         display="flex"
         flexDirection="column"
@@ -140,9 +144,10 @@ export default function BlogCard({ slug, title, description, thumbnailImage, cat
           href={`/blog/${slug}`}
           variant="solid"
           fontSize="0.75rem"
+          fontFamily="mono"
           rightIcon={<BsArrowRight fontSize="1rem" />}
         >
-          Read Blog
+          cat post.md
         </PrimaryButton>
       </CardFooter>
     </Card>

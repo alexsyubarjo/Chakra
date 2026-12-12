@@ -1,30 +1,24 @@
 import * as React from "react";
 import Image from "next/image";
 import { Box, Flex, Heading, Text } from "@chakra-ui/react";
-import { glassSurface } from "@/themes";
+import TerminalWindow, { TerminalPrompt } from "./TerminalWindow";
 import type { WorkExperience } from "@/types";
 
 type WorkExperienceCardProps = WorkExperience;
 
 export default function WorkExperienceCard({ jobDesk, companyName, years, jobStatus, jobDescription, techStack }: WorkExperienceCardProps): React.JSX.Element {
   return (
-    <Box
-      {...glassSurface}
-      position="relative"
-      overflow="hidden"
+    <TerminalWindow
+      title={`~/work/${companyName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.log`}
       height={{ base: "100%", sm: "25rem" }}
-      borderRadius="2xl"
-      padding={10}
-      _before={{
-        content: '""',
-        position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        height: "2px",
-        bgGradient: "linear(to-r, #22d3ee, #a78bfa, #f472b6)",
-      }}
+      bodyProps={{ padding: { base: 6, md: 8 } }}
     >
+      <Box marginBottom={4}>
+        <TerminalPrompt
+          command={`cat ${jobDesk.toLowerCase().replace(/[^a-z0-9]+/g, "_")}.log`}
+          path="~/work"
+        />
+      </Box>
       <Flex
         direction="column"
         rowGap={4}
@@ -85,6 +79,6 @@ export default function WorkExperienceCard({ jobDesk, companyName, years, jobSta
           {jobDescription}
         </Text>
       </Flex>
-    </Box>
+    </TerminalWindow>
   );
 }

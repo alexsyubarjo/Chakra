@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Box, Container, Flex, Text } from "@chakra-ui/react";
-import { PrimaryButton } from "@/fragments";
+import { PrimaryButton, TerminalTitleBar } from "@/fragments";
 import { FaPaperPlane } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { fadeInTransition, slideInTransition, staggeredContainer, textVariantTransition } from "@/utils";
@@ -40,15 +40,17 @@ export default function GetInTouchComponent(): React.JSX.Element {
           bgGradient: "linear(120deg, rgba(124,58,237,0.18), transparent 40%, rgba(34,211,238,0.15))",
           pointerEvents: "none",
         }}
-        paddingY="3rem"
-        paddingX="5rem"
         transition="all 300ms"
         _hover={{
           boxShadow: "glow",
         }}
       >
+        <TerminalTitleBar title="~/hire_me.sh — zsh" />
+
         {/* Get In Touch Content Container */}
         <Flex
+          paddingY="3rem"
+          paddingX={{ base: "2rem", md: "5rem" }}
           direction={{ base: "column", md: "row" }}
           justifyContent={{ base: "center", md: "space-between" }}
           alignItems="center"
@@ -57,6 +59,7 @@ export default function GetInTouchComponent(): React.JSX.Element {
 
           <Box
             textTransform="uppercase"
+            fontFamily="mono"
             lineHeight="3.75rem"
             textAlign={{ base: "center", md: "start" }}
             marginBottom={{ base: 8, md: 0 }}
@@ -68,7 +71,7 @@ export default function GetInTouchComponent(): React.JSX.Element {
               lineHeight={5}
               fontSize={{ base: "1em", lg: "1.2em" }}
             >
-              Let&apos;s Talk
+              $ echo &quot;Let&apos;s Talk&quot;
             </Text>
             <Text
               as={motion.h3}
@@ -83,7 +86,7 @@ export default function GetInTouchComponent(): React.JSX.Element {
               fontWeight="bold"
               bgClip="text"
               opacity="0.9"
-              bgGradient="linear(to-t, transparent, text)"
+              bgGradient="linear(to-r, #22d3ee, #a78bfa, #f472b6)"
               fontSize={{ base: "3em", lg: "4.2em" }}
             >
               Next Project

@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Badge, Box, Container, Flex, Grid, GridItem } from "@chakra-ui/react";
 import { AiFillTrophy } from "react-icons/ai";
 import { MdOutlineSchool } from "react-icons/md";
-import { AwardListItem, EducationListItem, SectionDescription, SectionSubtitle, SectionTitle } from "@/fragments";
+import { AwardListItem, EducationListItem, SectionDescription, SectionSubtitle, SectionTitle, TerminalPrompt, TerminalWindow } from "@/fragments";
 import { awardList, educationList } from "@/constants";
 import { fadeInTransition, staggeredContainer } from "@/utils";
 import SectionLayout from "@/layouts/SectionLayout";
@@ -55,20 +55,20 @@ function EducationSectionComponent(): React.JSX.Element {
 
           {/* Education Section Educations & Awards Content */}
           <GridItem
-            backgroundColor="card"
-            backdropFilter="blur(16px)"
-            borderWidth="1px"
-            borderColor="border"
-            borderRadius="lg"
-            padding={10}
             width={{ base: "90%", lg: "100%" }}
             marginX={{ base: "auto", lg: 0 }}
             order={{ base: 2, lg: 1 }}
-            transition="all 300ms"
-            _hover={{
-              boxShadow: "glow",
-            }}
           >
+            <TerminalWindow
+              title="~/education — tree"
+              bodyProps={{ padding: { base: 5, md: 8 } }}
+            >
+            <Box marginBottom={6}>
+              <TerminalPrompt
+                command="tree ./education ./awards"
+                path="~"
+              />
+            </Box>
             <Grid
               width="100%"
               height="100%"
@@ -90,6 +90,7 @@ function EducationSectionComponent(): React.JSX.Element {
                   alignItems="center"
                   columnGap={3}
                   borderRadius="md"
+                  fontFamily="mono"
                 >
                   <MdOutlineSchool fontSize={18} />
                   Educations
@@ -125,6 +126,7 @@ function EducationSectionComponent(): React.JSX.Element {
                   alignItems="center"
                   columnGap={3}
                   borderRadius="md"
+                  fontFamily="mono"
                 >
                   <AiFillTrophy fontSize={18} />
                   Awards
@@ -144,6 +146,7 @@ function EducationSectionComponent(): React.JSX.Element {
                 </Box>
               </GridItem>
             </Grid>
+            </TerminalWindow>
           </GridItem>
         </Grid>
       </Container>

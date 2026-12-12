@@ -4,6 +4,7 @@ import { BsFillEyeFill } from "react-icons/bs";
 import { FaGithub } from "react-icons/fa";
 import { truncateList } from "@/utils";
 import PrimaryButton from "./PrimaryButton";
+import { TerminalTitleBar } from "./TerminalWindow";
 import type { Portfolio, TechStack } from "@/types";
 
 type PortfolioCardProps = Portfolio;
@@ -22,6 +23,8 @@ export default function PortfolioCard({ title, imageThumbnail, description, live
         transform: "translateY(-6px)",
       }}
     >
+      <TerminalTitleBar title={`~/projects/${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`} />
+
       <CardBody
         display="flex"
         flexDirection="column"
@@ -134,9 +137,11 @@ export default function PortfolioCard({ title, imageThumbnail, description, live
             variant="solid"
             target="_blank"
             paddingX={{ base: 5 }}
+            fontFamily="mono"
+            fontSize="0.8rem"
             rightIcon={<BsFillEyeFill />}
           >
-            Preview
+            npm run preview
           </PrimaryButton>
         </ButtonGroup>
       </CardFooter>

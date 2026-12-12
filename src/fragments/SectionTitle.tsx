@@ -1,6 +1,7 @@
 import * as React from "react";
-import { Box, Heading, Text } from "@chakra-ui/react";
+import { Box, Flex, Heading } from "@chakra-ui/react";
 import { web3Gradient } from "@/styles";
+import { TerminalPrompt } from "./TerminalWindow";
 
 type SectionTitleProps = {
   title: string;
@@ -14,45 +15,44 @@ export default function SectionTitle({ title }: SectionTitleProps): React.JSX.El
       textAlign="center"
       marginBottom={{ base: 6, lg: 10 }}
     >
-      {/* Mono "contract" tag */}
-      <Text
+      {/* Shell prompt */}
+      <Flex
         display="inline-flex"
-        alignItems="center"
-        columnGap={2}
-        fontFamily="mono"
-        fontSize="xs"
-        letterSpacing="0.15em"
-        textTransform="uppercase"
-        color="accent"
-        paddingX={3}
-        paddingY={1}
-        borderRadius="full"
+        paddingX={4}
+        paddingY={1.5}
+        borderRadius="md"
         borderWidth="1px"
         borderColor="border"
         backgroundColor="card"
         backdropFilter="blur(10px)"
         marginBottom={4}
       >
-        <Box
-          as="span"
-          width={1.5}
-          height={1.5}
-          borderRadius="full"
-          backgroundColor="accent"
-          boxShadow="0 0 8px currentColor"
+        <TerminalPrompt
+          command={`cd ./${slug}`}
+          cursor
         />
-        0x{slug}
-      </Text>
+      </Flex>
 
       <Heading
         as="h2"
-        fontSize={{ base: "2.5em", lg: "3.25em" }}
+        fontFamily="mono"
+        fontSize={{ base: "2.25em", lg: "3em" }}
         fontWeight="bold"
         letterSpacing="-0.02em"
-        bgGradient={web3Gradient}
-        backgroundClip="text"
       >
-        {title}
+        <Box
+          as="span"
+          color="accent"
+        >
+          ~/
+        </Box>
+        <Box
+          as="span"
+          bgGradient={web3Gradient}
+          backgroundClip="text"
+        >
+          {title}
+        </Box>
       </Heading>
     </Box>
   );

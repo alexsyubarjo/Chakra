@@ -2,30 +2,37 @@ import * as React from "react";
 import Typewriter from "typewriter-effect";
 import { motion } from "framer-motion";
 import { Box, Button, Container, Flex, Grid, GridItem, Show, Text } from "@chakra-ui/react";
-import { keyframes } from "@emotion/react";
 import { BsArrowDown, BsArrowUpRight } from "react-icons/bs";
 import { FaDownload } from "react-icons/fa";
 import { profileData } from "@/constants";
-import { HomeImageBlob, PrimaryButton } from "@/fragments";
+import { HomeImageBlob, PrimaryButton, TerminalCursor, TerminalPrompt, TerminalWindow } from "@/fragments";
+import { web3Gradient } from "@/styles";
 import { bouncingAnimation, slideInTransition, staggeredContainer, textVariantTransition, zoomInTransition } from "@/utils";
 import SectionLayout from "@/layouts/SectionLayout";
 
-const pulse = keyframes`
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-`;
+const scanLog: { text: string; color: string }[] = [
+  { text: "Starting scan on 127.0.0.1 ...", color: "secondary" },
+  { text: "22/tcp   open  ssh", color: "text" },
+  { text: "80/tcp   open  http", color: "text" },
+  { text: "443/tcp  open  https", color: "text" },
+  { text: "[+] 0 vulnerabilities found", color: "#28c840" },
+];
+
+const gitLog: { hash: string; message: string }[] = [
+  { hash: "a1f3c9e", message: "feat: ship new project" },
+  { hash: "7b2d4f1", message: "fix: harden auth flow" },
+  { hash: "e9c08aa", message: "chore: learn something new" },
+];
 
 function HomeSectionComponent(): React.JSX.Element {
   const { name, divisions, descriptions, pictures, CV, experiences } = profileData;
-
-  const heroStats: { label: string; value: string }[] = experiences.slice(0, 3).map(({ number, title }) => ({ label: title, value: `${number}+` }));
 
   return (
     <Box
       as="section"
       id="home"
       width="100vw"
-      height={{ base: "100%", xl: "100vh" }}
+      minHeight={{ base: "100%", xl: "100vh" }}
       paddingTop="7.5rem"
       paddingBottom="1rem"
     >
@@ -38,176 +45,250 @@ function HomeSectionComponent(): React.JSX.Element {
         initial="hidden"
         maxWidth={{ base: "container.lg", xl: "75rem" }}
         paddingX={{ base: "4", xl: 0 }}
-        paddingTop={{ base: "1rem", md: "2rem", lg: "4rem" }}
+        paddingTop={{ base: "1rem", md: "2rem" }}
       >
-        <Grid templateColumns={{ base: "1fr", lg: "repeat(2, 1fr)" }}>
-          {/* Home Section Text Info Content */}
+        <Grid
+          templateColumns={{ base: "1fr", lg: "1.15fr 1fr" }}
+          gap={{ base: 10, lg: 12 }}
+          alignItems="center"
+        >
+          {/* Main terminal: whoami */}
           <GridItem
             as={motion.div}
             variants={slideInTransition("left", "tween", 0.1, 1)}
-            display="flex"
-            flexDirection="column"
-            paddingY={{ base: "1rem", md: "2rem", lg: "4rem" }}
-            alignItems={{ base: "center", lg: "start" }}
-            textAlign={{ base: "center", lg: "start" }}
           >
-            <Flex
-              as={motion.span}
-              variants={textVariantTransition(1.1)}
-              alignItems="center"
-              columnGap={2}
-              fontFamily="mono"
-              fontSize="0.8rem"
-              color="accent"
-              paddingX={3.5}
-              paddingY={1.5}
-              borderRadius="full"
-              borderWidth="1px"
-              borderColor="border"
-              backgroundColor="card"
-              backdropFilter="blur(12px)"
+            <TerminalWindow
+              title="nanda@portfolio: ~ — zsh"
+              bodyProps={{ display: "flex", flexDirection: "column", rowGap: 4, padding: { base: 5, md: 8 } }}
             >
               <Box
-                as="span"
-                width={2}
-                height={2}
-                borderRadius="full"
-                backgroundColor="#22c55e"
-                boxShadow="0 0 10px #22c55e"
-                animation={`${pulse} 1.6s ease-in-out infinite`}
-              />
-              gm 👋 · available for hire
-            </Flex>
-
-            <Text
-              as={motion.h1}
-              variants={textVariantTransition(1.2)}
-              bgGradient="linear(to-r, #22d3ee, #a78bfa, #f472b6)"
-              backgroundClip="text"
-              fontWeight="bold"
-              letterSpacing="-0.03em"
-              lineHeight="110%"
-              fontSize={{ base: "2.75rem", md: "3.5rem", lg: "4.5rem" }}
-              marginTop="5"
-              marginBottom="4"
-              maxWidth="85%"
-            >
-              {name}
-            </Text>
-
-            <Text
-              as={motion.h2}
-              variants={textVariantTransition(1.3)}
-              color="text"
-              fontFamily="mono"
-              fontWeight="medium"
-              fontSize="1.25rem"
-              marginBottom="6"
-              display="flex"
-              columnGap={2}
-            >
-              <Box
-                as="span"
-                color="accent"
+                as={motion.div}
+                variants={textVariantTransition(1.1)}
               >
-                &gt;
+                <TerminalPrompt command="whoami" />
+                <Text
+                  as="h1"
+                  bgGradient={web3Gradient}
+                  backgroundClip="text"
+                  fontWeight="bold"
+                  letterSpacing="-0.03em"
+                  lineHeight="110%"
+                  fontSize={{ base: "2.5rem", md: "3.25rem", lg: "4rem" }}
+                  marginTop={2}
+                >
+                  {name}
+                </Text>
               </Box>
-              <Typewriter options={{ strings: divisions, autoStart: true, loop: true }} />
-            </Text>
 
-            <Text
-              as={motion.p}
-              variants={textVariantTransition(1.4)}
-              color="secondary"
-              fontWeight="medium"
-              fontSize="1rem"
-              maxWidth="22.5rem"
-              marginBottom="8"
-            >
-              {descriptions[0]}
-            </Text>
-
-            <Flex
-              as={motion.div}
-              variants={zoomInTransition(1.5, 0.75)}
-              wrap="wrap"
-              gap={4}
-              justifyContent={{ base: "center", lg: "start" }}
-            >
-              <PrimaryButton
-                href={CV}
-                target="_blank"
-                variant="solid"
-                size="xl"
-                borderRadius="0.5rem"
-                paddingY="4"
-                paddingX={{ base: "8", lg: "12" }}
-                columnGap={2}
-                rightIcon={<FaDownload />}
-                download
+              <Box
+                as={motion.div}
+                variants={textVariantTransition(1.2)}
               >
-                Download CV
-              </PrimaryButton>
+                <TerminalPrompt command="echo $ROLE" />
+                <Flex
+                  fontFamily="mono"
+                  fontSize={{ base: "1rem", md: "1.2rem" }}
+                  color="accent"
+                  columnGap={2}
+                  marginTop={1}
+                >
+                  <Box as="span">&gt;</Box>
+                  <Typewriter options={{ strings: divisions, autoStart: true, loop: true }} />
+                </Flex>
+              </Box>
 
-              <PrimaryButton
-                href="/#portfolio"
-                variant="outline"
-                size="xl"
-                paddingY="4"
-                paddingX={{ base: "8", lg: "10" }}
-                rightIcon={<BsArrowUpRight />}
+              <Box
+                as={motion.div}
+                variants={textVariantTransition(1.3)}
               >
-                Explore Work
-              </PrimaryButton>
-            </Flex>
+                <TerminalPrompt command="cat bio.txt" />
+                <Text
+                  color="secondary"
+                  fontSize={{ base: "0.95rem", md: "1rem" }}
+                  marginTop={1}
+                  maxWidth="32rem"
+                >
+                  {descriptions[0]}
+                </Text>
+              </Box>
 
-            {/* On-chain style stats */}
-            <Flex
-              as={motion.div}
-              variants={zoomInTransition(1.6, 0.75)}
-              marginTop={10}
-              columnGap={{ base: 6, md: 10 }}
-              fontFamily="mono"
-            >
-              {heroStats.map(
-                ({ label, value }): React.ReactNode => (
-                  <Flex
-                    key={label}
-                    direction="column"
-                    rowGap={1}
-                  >
-                    <Text
-                      fontSize="1.5rem"
-                      fontWeight="bold"
-                      color="text"
-                    >
-                      {value}
-                    </Text>
-                    <Text
-                      fontSize="0.7rem"
-                      letterSpacing="0.12em"
-                      textTransform="uppercase"
-                      color="secondary"
-                      maxWidth="9rem"
-                    >
-                      {label}
-                    </Text>
-                  </Flex>
-                )
-              )}
-            </Flex>
+              <Box
+                as={motion.div}
+                variants={textVariantTransition(1.4)}
+              >
+                <TerminalPrompt command="cat stats.json" />
+                <Box
+                  fontFamily="mono"
+                  fontSize={{ base: "0.8rem", md: "0.9rem" }}
+                  marginTop={1}
+                  paddingLeft={2}
+                >
+                  <Text color="secondary">{"{"}</Text>
+                  {experiences.map(
+                    ({ number, title }, index): React.ReactNode => (
+                      <Text
+                        key={title}
+                        paddingLeft={4}
+                      >
+                        <Text
+                          as="span"
+                          color="primary"
+                        >
+                          &quot;{title}&quot;
+                        </Text>
+                        <Text
+                          as="span"
+                          color="secondary"
+                        >
+                          :{" "}
+                        </Text>
+                        <Text
+                          as="span"
+                          color="#febc2e"
+                        >
+                          &quot;{number}+&quot;
+                        </Text>
+                        {index < experiences.length - 1 && (
+                          <Text
+                            as="span"
+                            color="secondary"
+                          >
+                            ,
+                          </Text>
+                        )}
+                      </Text>
+                    )
+                  )}
+                  <Text color="secondary">{"}"}</Text>
+                </Box>
+              </Box>
+
+              <Flex
+                as={motion.div}
+                variants={zoomInTransition(1.5, 0.75)}
+                wrap="wrap"
+                gap={4}
+                marginTop={2}
+              >
+                <PrimaryButton
+                  href={CV}
+                  target="_blank"
+                  variant="solid"
+                  size="lg"
+                  paddingX={{ base: "6", lg: "8" }}
+                  fontFamily="mono"
+                  rightIcon={<FaDownload />}
+                  download
+                >
+                  ./download_cv.sh
+                </PrimaryButton>
+
+                <PrimaryButton
+                  href="/#portfolio"
+                  variant="outline"
+                  size="lg"
+                  paddingX={{ base: "6", lg: "8" }}
+                  fontFamily="mono"
+                  rightIcon={<BsArrowUpRight />}
+                >
+                  ls ~/projects
+                </PrimaryButton>
+              </Flex>
+
+              <TerminalPrompt
+                command=""
+                cursor
+              />
+            </TerminalWindow>
           </GridItem>
 
-          {/* Home Section Profile Image */}
+          {/* Side terminals + avatar */}
           <GridItem
             as={motion.div}
             variants={slideInTransition("right", "tween", 0.1, 1)}
+            position="relative"
             display="flex"
-            flex="1"
-            justifyContent="center"
+            flexDirection="column"
             alignItems="center"
+            rowGap={5}
           >
-            <HomeImageBlob image={pictures[0]} />
+            <TerminalWindow
+              title="~/avatar.png — preview"
+              width="100%"
+              bodyProps={{ display: "flex", justifyContent: "center", padding: { base: 2, md: 4 } }}
+            >
+              <HomeImageBlob image={pictures[0]} />
+            </TerminalWindow>
+
+            <Grid
+              width="100%"
+              templateColumns={{ base: "1fr", md: "repeat(2, 1fr)" }}
+              gap={5}
+            >
+              <TerminalWindow
+                title="nmap — scan"
+                bodyProps={{ padding: 4 }}
+              >
+                <TerminalPrompt
+                  command="nmap -sV localhost"
+                  path="~/sec"
+                />
+                <Box
+                  fontFamily="mono"
+                  fontSize="0.72rem"
+                  marginTop={2}
+                >
+                  {scanLog.map(
+                    ({ text, color }): React.ReactNode => (
+                      <Text
+                        key={text}
+                        color={color}
+                      >
+                        {text}
+                      </Text>
+                    )
+                  )}
+                </Box>
+              </TerminalWindow>
+
+              <TerminalWindow
+                title="git — log"
+                bodyProps={{ padding: 4 }}
+              >
+                <TerminalPrompt
+                  command="git log --oneline"
+                  path="~/dev"
+                />
+                <Box
+                  fontFamily="mono"
+                  fontSize="0.72rem"
+                  marginTop={2}
+                >
+                  {gitLog.map(
+                    ({ hash, message }): React.ReactNode => (
+                      <Text key={hash}>
+                        <Text
+                          as="span"
+                          color="#febc2e"
+                        >
+                          {hash}
+                        </Text>{" "}
+                        <Text
+                          as="span"
+                          color="text"
+                        >
+                          {message}
+                        </Text>
+                      </Text>
+                    )
+                  )}
+                  <Text color="secondary">
+                    (END)
+                    <TerminalCursor />
+                  </Text>
+                </Box>
+              </TerminalWindow>
+            </Grid>
           </GridItem>
         </Grid>
 
@@ -221,7 +302,7 @@ function HomeSectionComponent(): React.JSX.Element {
             initial="hidden"
             justifyContent="center"
             alignItems="center"
-            marginTop={{ lg: "10", xl: "16" }}
+            marginTop={{ lg: "10", xl: "12" }}
             animation={`${bouncingAnimation} 1s ease-in-out infinite`}
           >
             <Button
@@ -237,7 +318,7 @@ function HomeSectionComponent(): React.JSX.Element {
                 color: "accent",
               }}
             >
-              scroll_to_explore()
+              cd ./about
             </Button>
           </Flex>
         </Show>

@@ -2,7 +2,7 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import { Box, Container, Flex, Grid, GridItem, Tab, TabList, TabPanel, TabPanels, Tabs } from "@chakra-ui/react";
 import { FaCode, FaPencilRuler, FaShieldAlt } from "react-icons/fa";
-import { SectionDescription, SectionSubtitle, SectionTitle, SkillCard } from "@/fragments";
+import { SectionDescription, SectionSubtitle, SectionTitle, SkillCard, TerminalPrompt, TerminalWindow } from "@/fragments";
 import { skillList, toolList, securityToolList } from "@/constants";
 import { fadeInTransition, staggeredContainer } from "@/utils";
 import SectionLayout from "@/layouts/SectionLayout";
@@ -37,20 +37,23 @@ function SkillsSectionComponent(): React.JSX.Element {
           <GridItem
             as={motion.div}
             variants={fadeInTransition("right", "tween", 0, 1)}
-            backgroundColor="card"
-            backdropFilter="blur(16px)"
-            borderWidth="1px"
-            borderColor="border"
-            borderRadius="lg"
-            padding={10}
             width={{ base: "90%", lg: "100%" }}
             marginX={{ base: "auto", lg: 0 }}
             order={{ base: 2, lg: 1 }}
-            transition="all 300ms"
-            _hover={{
-              boxShadow: "glow",
-            }}
           >
+            <TerminalWindow
+              title="~/skills — htop"
+              bodyProps={{ padding: { base: 5, md: 8 } }}
+            >
+            <Box
+              marginBottom={4}
+              textAlign="start"
+            >
+              <TerminalPrompt
+                command="ls --skills --all"
+                path="~/skills"
+              />
+            </Box>
             {/* Skills Section Tech Stack & Tools Tabs */}
             <Tabs
               align="center"
@@ -61,27 +64,36 @@ function SkillsSectionComponent(): React.JSX.Element {
                 width="fit-content"
               >
                 <Tab
-                  fontWeight="semibold"
-                  fontSize={{ base: "1em", lg: "1.1em" }}
-                  _selected={{ color: "primary" }}
+                  fontFamily="mono"
+                  fontWeight="medium"
+                  fontSize={{ base: "0.85em", lg: "0.95em" }}
+                  color="secondary"
+                  borderRadius="md"
+                  _selected={{ color: "accent", backgroundColor: "rgba(34,211,238,0.08)", borderWidth: "1px", borderColor: "border" }}
                   columnGap={2}
                 >
                   <FaCode />
                   Tech Stack
                 </Tab>
                 <Tab
-                  fontWeight="semibold"
-                  fontSize={{ base: "1em", lg: "1.1em" }}
-                  _selected={{ color: "primary" }}
+                  fontFamily="mono"
+                  fontWeight="medium"
+                  fontSize={{ base: "0.85em", lg: "0.95em" }}
+                  color="secondary"
+                  borderRadius="md"
+                  _selected={{ color: "accent", backgroundColor: "rgba(34,211,238,0.08)", borderWidth: "1px", borderColor: "border" }}
                   columnGap={2}
                 >
                   <FaPencilRuler />
                   Tools
                 </Tab>
                 <Tab
-                  fontWeight="semibold"
-                  fontSize={{ base: "1em", lg: "1.1em" }}
-                  _selected={{ color: "primary" }}
+                  fontFamily="mono"
+                  fontWeight="medium"
+                  fontSize={{ base: "0.85em", lg: "0.95em" }}
+                  color="secondary"
+                  borderRadius="md"
+                  _selected={{ color: "accent", backgroundColor: "rgba(34,211,238,0.08)", borderWidth: "1px", borderColor: "border" }}
                   columnGap={2}
                 >
                   <FaShieldAlt />
@@ -169,6 +181,7 @@ function SkillsSectionComponent(): React.JSX.Element {
                 </TabPanel>
               </TabPanels>
             </Tabs>
+            </TerminalWindow>
           </GridItem>
 
           {/* Skills Section Subtitle & Description */}

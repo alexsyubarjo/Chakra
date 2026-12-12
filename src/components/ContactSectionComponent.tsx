@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { AbsoluteCenter, Box, Container, Divider, Flex, FormControl, FormErrorMessage, FormLabel, Grid, GridItem, Input, Text, Textarea } from "@chakra-ui/react";
 import { Formik, Form, Field, type FieldAttributes } from "formik";
 import { FaPaperPlane } from "react-icons/fa";
-import { SectionDescription, SectionSubtitle, SectionTitle, ContactCard, PrimaryButton } from "@/fragments";
+import { SectionDescription, SectionSubtitle, SectionTitle, ContactCard, PrimaryButton, TerminalPrompt, TerminalWindow } from "@/fragments";
 import { contactCardList } from "@/constants";
 import { fadeInTransition, staggeredContainer, validateFormSchema } from "@/utils";
 import { sendEmail } from "@/services/sendEmail"; // pastikan path yang benar
@@ -113,11 +113,21 @@ function ContactSectionComponent(): React.JSX.Element {
         >
           {({ isSubmitting, isValid }): React.ReactNode => (
             <Form>
+              <TerminalWindow
+                title="~/contact/send_message.sh — bash"
+                width={{ base: "90%", lg: "100%" }}
+                marginX={{ base: "auto", lg: 0 }}
+                bodyProps={{ padding: { base: 5, md: 8 } }}
+              >
+              <Box marginBottom={6}>
+                <TerminalPrompt
+                  command="./send_message.sh --interactive"
+                  path="~/contact"
+                />
+              </Box>
               <Grid
                 templateColumns={{ base: "1fr", lg: "repeat(2, 1fr)" }}
                 gap={6}
-                width={{ base: "90%", lg: "100%" }}
-                marginX={{ base: "auto", lg: 0 }}
               >
                 <Field name="first_name">
                   {({ field, form }: FieldAttributes<any>): React.ReactNode => (
@@ -127,12 +137,13 @@ function ContactSectionComponent(): React.JSX.Element {
                       isInvalid={form.errors.first_name && form.touched.first_name}
                       isRequired
                     >
-                      <FormLabel>Your First Name</FormLabel>
+                      <FormLabel fontFamily="mono" fontSize="sm" color="accent">$ Your First Name</FormLabel>
                       <Input
                         id="first_name"
                         placeholder="Your First Name. Example: John"
                         borderWidth="1px"
-                        paddingY={8}
+                        paddingY={6}
+                        fontFamily="mono"
                         paddingX={4}
                         borderColor="border"
                         backgroundColor="card"
@@ -166,12 +177,13 @@ function ContactSectionComponent(): React.JSX.Element {
                       isInvalid={form.errors.last_name && form.touched.last_name}
                       isRequired
                     >
-                      <FormLabel>Your Last Name</FormLabel>
+                      <FormLabel fontFamily="mono" fontSize="sm" color="accent">$ Your Last Name</FormLabel>
                       <Input
                         id="last_name"
                         placeholder="Your Last Name. Example: Doe"
                         borderWidth="1px"
-                        paddingY={8}
+                        paddingY={6}
+                        fontFamily="mono"
                         paddingX={4}
                         borderColor="border"
                         backgroundColor="card"
@@ -204,12 +216,13 @@ function ContactSectionComponent(): React.JSX.Element {
                       isInvalid={form.errors.email && form.touched.email}
                       isRequired
                     >
-                      <FormLabel>Your Email.</FormLabel>
+                      <FormLabel fontFamily="mono" fontSize="sm" color="accent">$ Your Email.</FormLabel>
                       <Input
                         id="email"
                         placeholder="Your Email. Example: johndoe@gmail.com"
                         borderWidth="1px"
-                        paddingY={8}
+                        paddingY={6}
+                        fontFamily="mono"
                         paddingX={4}
                         borderColor="border"
                         backgroundColor="card"
@@ -243,12 +256,13 @@ function ContactSectionComponent(): React.JSX.Element {
                       isInvalid={form.errors.subject && form.touched.subject}
                       isRequired
                     >
-                      <FormLabel>Your Subject</FormLabel>
+                      <FormLabel fontFamily="mono" fontSize="sm" color="accent">$ Your Subject</FormLabel>
                       <Input
                         id="subject"
                         placeholder="Your Subject. Example: Hey, I Wanna Collaborate"
                         borderWidth="1px"
-                        paddingY={8}
+                        paddingY={6}
+                        fontFamily="mono"
                         paddingX={4}
                         borderColor="border"
                         backgroundColor="card"
@@ -282,12 +296,13 @@ function ContactSectionComponent(): React.JSX.Element {
                       isRequired
                       gridColumn={{ base: "1 / -1", lg: "span 2" }}
                     >
-                      <FormLabel>Your Message</FormLabel>
+                      <FormLabel fontFamily="mono" fontSize="sm" color="accent">$ Your Message</FormLabel>
                       <Textarea
                         id="message"
                         placeholder="Your Message. Example: Hi, I want to collaborate with you on a new project..."
                         borderWidth="1px"
-                        paddingY={8}
+                        paddingY={6}
+                        fontFamily="mono"
                         paddingX={4}
                         borderColor="border"
                         backgroundColor="card"
@@ -324,13 +339,15 @@ function ContactSectionComponent(): React.JSX.Element {
                   type="submit"
                   variant="solid"
                   paddingX={8}
+                  fontFamily="mono"
                   isLoading={isSubmitting}
                   isDisabled={!isValid || isSubmitting}
                   rightIcon={<FaPaperPlane />}
                 >
-                  Send Message
+                  ./send --now
                 </PrimaryButton>
               </Flex>
+              </TerminalWindow>
             </Form>
           )}
         </Formik>

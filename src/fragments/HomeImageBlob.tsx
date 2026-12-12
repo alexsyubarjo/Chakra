@@ -20,7 +20,7 @@ export default function HomeImageBlob({ image }: HomeImageBlobProps): React.JSX.
   return (
     <Box
       position="relative"
-      width={{ base: "17rem", md: "22rem", xl: "26rem" }}
+      width={{ base: "15rem", md: "17rem", xl: "19rem" }}
       aspectRatio={1}
       margin={4}
       animation={`${float} 6s ease-in-out infinite`}

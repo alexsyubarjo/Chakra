@@ -3,7 +3,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Box, Container, Flex, Grid, GridItem, Text } from "@chakra-ui/react";
 import { BsFillChatFill } from "react-icons/bs";
-import { AboutExperienceCard, PrimaryButton, SectionTitle } from "@/fragments";
+import { AboutExperienceCard, PrimaryButton, SectionTitle, TerminalPrompt, TerminalWindow } from "@/fragments";
 import { profileData } from "@/constants";
 import { fadeInTransition, staggeredContainer, textVariantTransition } from "@/utils";
 import SectionLayout from "@/layouts/SectionLayout";
@@ -86,10 +86,17 @@ function AboutSectionComponent(): React.JSX.Element {
               height="100%"
             >
               {/* About Section Information Title And Description */}
-              <Box
-                textAlign={{ base: "center", lg: "start" }}
+              <TerminalWindow
+                title="~/about/README.md — cat"
+                textAlign="start"
                 marginTop={{ base: 6, lg: 0 }}
               >
+                <Box marginBottom={3}>
+                  <TerminalPrompt
+                    command="cat README.md"
+                    path="~/about"
+                  />
+                </Box>
                 <Text
                   as={motion.h2}
                   variants={textVariantTransition(1.1)}
@@ -109,9 +116,10 @@ function AboutSectionComponent(): React.JSX.Element {
                 <Text
                   as={motion.h3}
                   variants={textVariantTransition(1.2)}
-                  marginBottom={8}
-                  fontWeight="semibold"
-                  fontSize={{ base: "xl", lg: "2xl" }}
+                  marginBottom={6}
+                  fontFamily="mono"
+                  fontWeight="medium"
+                  fontSize={{ base: "md", lg: "lg" }}
                 >
                   A{" "}
                   <Text
@@ -132,22 +140,19 @@ function AboutSectionComponent(): React.JSX.Element {
                 <Box
                   as={motion.div}
                   variants={textVariantTransition(1.3)}
-                  borderBottom="2px"
-                  borderColor={{ base: "transparent", lg: "text" }}
-                  paddingBottom={8}
-                  marginX={{ base: "auto", lg: 0 }}
-                  paddingX={{ base: 4, lg: 0 }}
-                  textAlign={{ base: "center", lg: "start" }}
+                  borderLeft="2px"
+                  borderColor="accent"
+                  paddingLeft={4}
                 >
                   <Text
-                    color="text"
+                    color="secondary"
                     fontWeight="normal"
                     fontSize={{ base: "1rem", lg: "lg" }}
                   >
                     {descriptions[1]}
                   </Text>
                 </Box>
-              </Box>
+              </TerminalWindow>
 
               {/* About Section Information Experiences Card */}
               <Grid
@@ -187,11 +192,11 @@ function AboutSectionComponent(): React.JSX.Element {
                   size="xl"
                   paddingY="4"
                   paddingX={{ base: "8", lg: "12" }}
-                  borderRadius="0.5rem"
+                  fontFamily="mono"
                   columnGap="1"
                   rightIcon={<BsFillChatFill fontSize="1.25rem" />}
                 >
-                  Contact With Me
+                  ./contact_me.sh
                 </PrimaryButton>
               </Box>
             </Flex>

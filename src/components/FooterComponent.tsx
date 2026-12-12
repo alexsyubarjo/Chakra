@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import NextLink from "next/link";
 import { Box, Flex, Link, Text } from "@chakra-ui/react";
 import { navigationLinkList, profileData, socialMediaList } from "@/constants";
+import { TerminalPrompt } from "@/fragments";
 import { fadeInTransition, staggeredContainer, textVariantTransition } from "@/utils";
 
 export default function FooterComponent(): React.JSX.Element {
@@ -44,6 +45,8 @@ export default function FooterComponent(): React.JSX.Element {
         direction="column"
         rowGap="4"
       >
+        <TerminalPrompt command="neofetch --short" />
+
         {/* Footer Heading Name */}
         <Text
           as={motion.h3}
@@ -148,7 +151,7 @@ export default function FooterComponent(): React.JSX.Element {
         fontSize="12px"
         fontWeight="normal"
       >
-        {footerCopyrightText}
+        [process exited with code 0] · {footerCopyrightText}
       </Text>
     </Flex>
   );

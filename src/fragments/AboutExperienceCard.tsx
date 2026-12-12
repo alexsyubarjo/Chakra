@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Card, CardBody, Flex, Heading, Text } from "@chakra-ui/react";
 import { web3Gradient } from "@/styles";
+import { TerminalTitleBar } from "./TerminalWindow";
 import type { Experience } from "@/types";
 
 type AboutExperienceCardProps = Experience;
@@ -8,6 +9,7 @@ type AboutExperienceCardProps = Experience;
 export default function AboutExperienceCard({ number, title }: AboutExperienceCardProps): React.JSX.Element {
   return (
     <Card
+      overflow="hidden"
       transition="all 300ms"
       width={{ base: "17.5rem", md: "22.5rem", lg: "100%" }}
       _hover={{
@@ -16,6 +18,8 @@ export default function AboutExperienceCard({ number, title }: AboutExperienceCa
         boxShadow: "glow",
       }}
     >
+      <TerminalTitleBar title={`stat_${number}`} />
+
       <CardBody>
         <Flex
           direction="column"
