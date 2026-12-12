@@ -12,15 +12,12 @@ export default function ShareToSocialMedia({ SocialMediaIcon, link }: ShareToSoc
       href={link}
       target="_blank"
       padding={4}
-      borderRadius="full"
-      backgroundColor="card"
       borderWidth="1px"
       borderColor="border"
       transition="all 300ms"
       _hover={{
-        color: "accent",
-        borderColor: "accent",
-        boxShadow: "glowCyan",
+        color: "text",
+        borderColor: "text",
       }}
     >
       <SocialMediaIcon size="1.15rem" />

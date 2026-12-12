@@ -1,7 +1,6 @@
 import * as React from "react";
 import { motion } from "framer-motion";
-import { Box, Center, Container, Flex, Grid, GridItem } from "@chakra-ui/react";
-import { BsArrowRightCircleFill } from "react-icons/bs";
+import { Box, Container, Flex, Grid, GridItem } from "@chakra-ui/react";
 import { PortfolioCard, PrimaryButton, SectionDescription, SectionSubtitle, SectionTitle } from "@/fragments";
 import { portfolioList } from "@/constants";
 import { fadeInTransition, staggeredContainer, truncateList } from "@/utils";
@@ -16,8 +15,7 @@ function PortfolioSectionComponent(): React.JSX.Element {
       as="section"
       id="portfolio"
       width="100vw"
-      paddingTop="7.5rem"
-      paddingBottom="1rem"
+      paddingY={{ base: "4rem", lg: "6rem" }}
     >
       {/* Portfolio Section Title */}
       <SectionTitle title="Portfolio" />
@@ -38,8 +36,8 @@ function PortfolioSectionComponent(): React.JSX.Element {
           direction="column"
           rowGap={{ base: 3, lg: 5 }}
         >
-          <SectionSubtitle>Project I&apos;ve Created💼</SectionSubtitle>
-          <SectionDescription>I&apos;ve created a few project while i was learing about frontend website development. and all of project i&apos;ll explain below</SectionDescription>
+          <SectionSubtitle>Selected projects</SectionSubtitle>
+          <SectionDescription marginTop={3}>Things I built while learning front-end development. Each one links to a live preview.</SectionDescription>
         </Flex>
 
         {/* Portfolio Section Content Container */}
@@ -47,10 +45,8 @@ function PortfolioSectionComponent(): React.JSX.Element {
           as={motion.div}
           variants={fadeInTransition("left", "tween", 0, 1)}
           templateColumns={{ base: "1fr", md: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" }}
-          gap={8}
-          width={{ base: "90%", lg: "100%" }}
-          marginX={{ base: "auto", lg: 0 }}
-          marginTop={12}
+          gap={6}
+          marginTop={10}
         >
           {truncatedPortfolioList.map(
             ({ title, imageThumbnail, description, livePreviewURL, repositoryURL, techStack }, index): React.ReactNode => (
@@ -72,21 +68,18 @@ function PortfolioSectionComponent(): React.JSX.Element {
           )}
         </Grid>
 
-        <Center
+        <Flex
           as={motion.div}
           variants={fadeInTransition("up", "tween", 0.5, 1.1)}
           marginTop={10}
         >
           <PrimaryButton
             href="/portfolio"
-            variant="solid"
-            paddingX={8}
-            paddingY={6}
-            rightIcon={<BsArrowRightCircleFill fontSize={20} />}
+            variant="outline"
           >
-            View All Projects
+            all projects →
           </PrimaryButton>
-        </Center>
+        </Flex>
       </Container>
     </Box>
   );

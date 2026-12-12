@@ -12,14 +12,11 @@ export default function AuthorSocialMedia({ SocialMediaIcon, link }: AuthorSocia
       href={link}
       padding={2}
       border="1px solid"
-      borderColor="secondary"
+      borderColor="border"
       color="secondary"
-      borderRadius="full"
-      transition="all 300ms"
       _hover={{
-        backgroundColor: "primary",
-        color: "white",
-        borderColor: "primary",
+        color: "text",
+        borderColor: "text",
       }}
     >
       <SocialMediaIcon size="1rem" />

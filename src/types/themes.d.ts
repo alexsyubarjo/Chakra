@@ -8,4 +8,5 @@ export interface ThemeColor {
   text: Color;
   card: Color;
   border: Color;
+  prompt: Color;
 }

@@ -35,8 +35,8 @@ function PortfolioPageSectionComponent(): React.JSX.Element {
           direction="column"
           rowGap={{ base: 3, lg: 5 }}
         >
-          <SectionSubtitle>All Project I&apos;ve Created💼</SectionSubtitle>
-          <SectionDescription>I&apos;ve created a few project while i was learing about frontend website development. and all of project i&apos;ll explain below</SectionDescription>
+          <SectionSubtitle>All projects</SectionSubtitle>
+          <SectionDescription marginTop={3}>Everything I&apos;ve built so far, most of it while learning front-end development.</SectionDescription>
         </Flex>
 
         {/* Portfolio Page Section Content Container */}
@@ -44,10 +44,8 @@ function PortfolioPageSectionComponent(): React.JSX.Element {
           as={motion.div}
           variants={fadeInTransition("left", "tween", 0, 1)}
           templateColumns={{ base: "1fr", md: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" }}
-          gap={8}
-          width={{ base: "90%", lg: "100%" }}
-          marginX={{ base: "auto", lg: 0 }}
-          marginTop={12}
+          gap={6}
+          marginTop={10}
         >
           {portfolioList.map(
             ({ title, imageThumbnail, description, livePreviewURL, repositoryURL, techStack }, index): React.ReactNode => (

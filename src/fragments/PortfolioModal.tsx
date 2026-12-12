@@ -23,7 +23,6 @@ export default function PortfolioModal({ title, imageThumbnail, description, rep
     >
       <ModalOverlay
         bg="rgba(255, 255, 255, 0.1)"
-        backdropFilter="blur(1.25rem)"
       />
       <ModalContent backgroundColor="background">
         <ModalHeader>
@@ -103,29 +102,23 @@ export default function PortfolioModal({ title, imageThumbnail, description, rep
             href={repositoryURL}
             variant="outline"
             borderWidth="1px"
-            borderRadius="full"
+            borderRadius="none"
             target="_blank"
-            transition="all 300ms"
             leftIcon={<BsGithub />}
             borderColor="border"
-            _hover={{
-              borderColor: "accent",
-              color: "accent",
-              boxShadow: "glowCyan",
-            }}
+            _hover={{ borderColor: "text", backgroundColor: "transparent" }}
           >
-            
-            Project Repository
+            source
           </Button>
           <Button
             onClick={onClose}
             variant="solid"
-            borderRadius="full"
-            bgGradient="linear(to-r, #7c3aed, #06b6d4)"
-            color="white"
-            _hover={{ boxShadow: "glow" }}
+            borderRadius="none"
+            backgroundColor="text"
+            color="background"
+            _hover={{ backgroundColor: "primary" }}
           >
-            Close
+            close
           </Button>
         </ModalFooter>
       </ModalContent>

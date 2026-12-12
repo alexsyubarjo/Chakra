@@ -1,40 +1,44 @@
 import type { Color } from "@/types";
 
-// Web3 neon palette: deep space background, violet primary, cyan accent.
+// Plain terminal palette: warm off-black / paper, one amber accent.
 export const primaryColor: Color = {
-  default: "#7c3aed",
-  _dark: "#a78bfa",
+  default: "#a35c00",
+  _dark: "#e8a23b",
 };
 
-export const accentColor: Color = {
-  default: "#0891b2",
-  _dark: "#22d3ee",
-};
+// Kept as an alias of primary so the whole site has a single accent colour.
+export const accentColor: Color = primaryColor;
 
 export const secondaryColor: Color = {
-  default: "#64748b",
-  _dark: "#94a3b8",
+  default: "#6b6860",
+  _dark: "#8f8c82",
 };
 
 export const backgroundColor: Color = {
-  default: "#f6f5ff",
-  _dark: "#05060f",
+  default: "#f2f0e9",
+  _dark: "#0f0f0e",
 };
 
 export const textColor: Color = {
-  default: "#0f0a1f",
-  _dark: "#f1f5f9",
+  default: "#1a1917",
+  _dark: "#e6e3da",
 };
 
 export const cardBackgroundColor: Color = {
-  default: "rgba(255, 255, 255, 0.7)",
-  _dark: "rgba(17, 20, 40, 0.55)",
+  default: "#f9f8f4",
+  _dark: "#151513",
 };
 
 export const borderColor: Color = {
-  default: "rgba(124, 58, 237, 0.18)",
-  _dark: "rgba(167, 139, 250, 0.16)",
+  default: "#d6d2c6",
+  _dark: "#2c2b27",
 };
 
+export const promptColor: Color = {
+  default: "#3d7a2a",
+  _dark: "#8cc26e",
+};
+
+// Only used by the standalone /jcs page.
 export const web3Gradient: string = "linear(to-r, #22d3ee, #a78bfa, #f472b6)";
 export const web3GradientCSS: string = "linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6)";

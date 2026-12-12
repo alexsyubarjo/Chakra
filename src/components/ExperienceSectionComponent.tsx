@@ -1,15 +1,10 @@
 import * as React from "react";
 import { motion } from "framer-motion";
-import { Box, Container, Flex } from "@chakra-ui/react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation } from "swiper/modules";
-import { BsChevronLeft, BsChevronRight } from "react-icons/bs";
-import { SectionDescription, SectionSubtitle, SectionTitle, WorkExperienceCard } from "@/fragments";
+import { Box, Container } from "@chakra-ui/react";
+import { SectionDescription, SectionSubtitle, SectionTitle, TerminalWindow, WorkExperienceCard } from "@/fragments";
 import { workExperienceList } from "@/constants";
-import SectionLayout from "@/layouts/SectionLayout";
-import "swiper/css/navigation";
-import "swiper/css";
 import { fadeInTransition, staggeredContainer } from "@/utils";
+import SectionLayout from "@/layouts/SectionLayout";
 
 function ExperienceSectionComponent(): React.JSX.Element {
   return (
@@ -17,88 +12,43 @@ function ExperienceSectionComponent(): React.JSX.Element {
       as="section"
       id="experiences"
       width="100vw"
-      paddingTop="7.5rem"
-      paddingBottom="1rem"
+      paddingY={{ base: "4rem", lg: "6rem" }}
     >
-      {/* Experience Section Title */}
       <SectionTitle title="Experiences" />
 
-      {/* Experience Section Content */}
       <Container
         as={motion.div}
-        variants={staggeredContainer(0.1, 0.1)}
-        viewport={{ once: true, amount: 0.25 }}
+        variants={staggeredContainer(0.05, 0.05)}
+        viewport={{ once: true, amount: 0.1 }}
         initial="hidden"
         whileInView="show"
-        maxWidth={{ base: "container.lg", lg: "75rem" }}
+        maxWidth={{ base: "container.lg", xl: "75rem" }}
       >
-        {/* Experience Section Subtitle & Description */}
-        <Flex
-          as={motion.div}
-          variants={fadeInTransition("up", "tween", 0.1, 1.1)}
-          direction="column"
-          rowGap={{ base: 3, lg: 5 }}
-        >
-          <SectionSubtitle>Work Experiences⌛</SectionSubtitle>
-          <SectionDescription>I&apos;m also experienced at some website development and software testing that i learn for over 1 years will described below</SectionDescription>
-        </Flex>
-
-        {/* Experience Section Work Experiences Container */}
         <Box
           as={motion.div}
-          variants={fadeInTransition("up", "tween", 0.2, 1.2)}
-          marginTop={12}
-          paddingBottom={16}
+          variants={fadeInTransition("up", "tween", 0, 0.4)}
+          marginBottom={10}
         >
-          {/* Experience Section Work Experiences Slider */}
-          <Swiper
-            modules={[Navigation]}
-            navigation={{
-              prevEl: ".swiper-button-prev",
-              nextEl: ".swiper-button-next",
-            }}
-            breakpoints={{
-              365: {
-                slidesPerView: 1,
-                spaceBetween: 24,
-              },
-              768: {
-                slidesPerView: 1,
-                spaceBetween: 32,
-              },
-              1024: {
-                slidesPerView: 2,
-                spaceBetween: 32,
-              },
-            }}
-            style={{ paddingBottom: 64 }}
-            grabCursor
-          >
-            {/* Experience Section Work Experiences Slider Content */}
-            <Box>
-              {workExperienceList.map(
-                ({ jobDesk, companyName, years, jobStatus, jobDescription, techStack }, index): React.ReactNode => (
-                  <SwiperSlide key={`${jobDesk} - ${index}`}>
-                    <WorkExperienceCard
-                      jobDesk={jobDesk}
-                      companyName={companyName}
-                      years={years}
-                      jobStatus={jobStatus}
-                      jobDescription={jobDescription}
-                      techStack={techStack}
-                    />
-                  </SwiperSlide>
-                )
-              )}
-            </Box>
-
-            {/* Experience Section Work Experiences Navigation Button */}
-            <Box>
-              <BsChevronRight className="swiper-button-next" />
-              <BsChevronLeft className="swiper-button-prev" />
-            </Box>
-          </Swiper>
+          <SectionSubtitle>Work experience</SectionSubtitle>
+          <SectionDescription marginTop={3}>Places I&apos;ve worked on web development and security.</SectionDescription>
         </Box>
+
+        <TerminalWindow
+          as={motion.div}
+          variants={fadeInTransition("up", "tween", 0.1, 0.4)}
+          title="~/work — history"
+          meta={`${workExperienceList.length} entries`}
+          bodyProps={{ padding: { base: 5, md: 8 } }}
+        >
+          {workExperienceList.map(
+            (experience, index): React.ReactNode => (
+              <WorkExperienceCard
+                key={`${experience.jobDesk} - ${index}`}
+                {...experience}
+              />
+            )
+          )}
+        </TerminalWindow>
       </Container>
     </Box>
   );

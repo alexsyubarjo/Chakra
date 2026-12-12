@@ -35,8 +35,8 @@ function BlogPageSectionComponent(): React.JSX.Element {
           direction="column"
           rowGap={{ base: 3, lg: 5 }}
         >
-          <SectionSubtitle>All Blog About Coding📝</SectionSubtitle>
-          <SectionDescription>There are some blog about coding that i create to add more insight and also to share knowledge</SectionDescription>
+          <SectionSubtitle>All posts</SectionSubtitle>
+          <SectionDescription marginTop={3}>Short notes on web fundamentals.</SectionDescription>
         </Flex>
 
         {/* Blog Page Section Content Container */}
@@ -44,10 +44,8 @@ function BlogPageSectionComponent(): React.JSX.Element {
           as={motion.div}
           variants={fadeInTransition("right", "tween", 0, 1)}
           templateColumns={{ base: "1fr", md: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" }}
-          gap={8}
-          width={{ base: "90%", lg: "100%" }}
-          marginX={{ base: "auto", lg: 0 }}
-          marginTop={12}
+          gap={6}
+          marginTop={10}
         >
           {blogList.map(
             ({ slug, title, description, thumbnailImage, categories, uploadedAt, author }, index): React.ReactNode => (

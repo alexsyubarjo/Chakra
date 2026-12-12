@@ -1,6 +1,5 @@
 import * as React from "react";
 import { Box } from "@chakra-ui/react";
-import { AiOutlineArrowUp } from "react-icons/ai";
 
 export default function ScrollToTopButton(): React.JSX.Element {
   const [isScrollToTopButtonShowing, setIsScrollToTopButtonShowing] = React.useState<boolean>(false);
@@ -42,19 +41,20 @@ export default function ScrollToTopButton(): React.JSX.Element {
       zIndex={100}
       bottom={{ base: isScrollToTopButtonShowing ? 4 : "-100%", md: isScrollToTopButtonShowing ? 8 : "-100%", lg: isScrollToTopButtonShowing ? 12 : "-100%" }}
       right={{ base: 4, md: 8, lg: 12, xl: 16 }}
-      bgGradient="linear(to-br, #7c3aed, #06b6d4)"
-      boxShadow="glow"
-      padding={3}
-      borderRadius="full"
+      fontSize="xs"
+      paddingX={2}
+      paddingY={1}
+      color="text"
+      backgroundColor="background"
+      borderWidth="1px"
+      borderColor="border"
       cursor="pointer"
-      transition="all 600ms"
+      transition="bottom 300ms"
+      _hover={{ borderColor: "text" }}
       aria-label="Scroll To Top Of Section Button"
       onClick={scrollToTopOfSection}
     >
-      <AiOutlineArrowUp
-        fontSize="1.25rem"
-        color="white"
-      />
+      [ top ↑ ]
     </Box>
   );
 }

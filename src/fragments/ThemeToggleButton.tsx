@@ -1,6 +1,5 @@
 import * as React from "react";
 import { Box, type ColorMode } from "@chakra-ui/react";
-import { BsMoonStarsFill, BsSunFill } from "react-icons/bs";
 
 type ThemeToggleButtonProps = {
   colorMode: ColorMode;
@@ -13,18 +12,17 @@ export default function ThemeToggleButton({ colorMode, toggleColorMode }: ThemeT
       as="button"
       role="button"
       aria-label="Theme Toggle Button"
-      padding="0.85rem"
-      color="accent"
-      backgroundColor="card"
-      backdropFilter="blur(12px)"
+      fontSize="xs"
+      paddingX={2}
+      paddingY={1}
+      color="secondary"
       borderWidth="1px"
       borderColor="border"
-      borderRadius="full"
-      transition="all 300ms"
-      _hover={{ borderColor: "accent", boxShadow: "glowCyan", transform: "rotate(20deg)" }}
+      transition="color 120ms, border-color 120ms"
+      _hover={{ color: "text", borderColor: "text" }}
       onClick={toggleColorMode}
     >
-      {colorMode === "light" ? <BsMoonStarsFill /> : <BsSunFill />}
+      {colorMode === "light" ? "[ dark ]" : "[ light ]"}
     </Box>
   );
 }

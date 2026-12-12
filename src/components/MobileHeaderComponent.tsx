@@ -25,8 +25,8 @@ export default function MobileHeaderComponent({ isOpen, onClose, activeHref }: M
           paddingY={4}
         >
           <DrawerCloseButton
-            size="lg"
-            color="accent"
+            size="md"
+            borderRadius="none"
           />
           <DrawerHeader />
           <DrawerBody>
@@ -40,7 +40,7 @@ export default function MobileHeaderComponent({ isOpen, onClose, activeHref }: M
                 direction="column"
                 justifyContent="center"
                 alignItems="center"
-                rowGap="6"
+                rowGap="4"
               >
                 {navigationLinkList.map(
                   ({ title, href }, index): React.ReactNode => (
@@ -58,7 +58,7 @@ export default function MobileHeaderComponent({ isOpen, onClose, activeHref }: M
                       }}
                       onClick={onClose}
                     >
-                      {title}
+                      {index}:{title.toLowerCase()}
                     </Link>
                   )
                 )}

@@ -1,122 +1,58 @@
 import * as React from "react";
-import { Box, Container, Flex, Text } from "@chakra-ui/react";
-import { PrimaryButton, TerminalTitleBar } from "@/fragments";
-import { FaPaperPlane } from "react-icons/fa";
 import { motion } from "framer-motion";
-import { fadeInTransition, slideInTransition, staggeredContainer, textVariantTransition } from "@/utils";
+import { Box, Flex, Text } from "@chakra-ui/react";
+import { PrimaryButton } from "@/fragments";
+import { fadeInTransition } from "@/utils";
 
 export default function GetInTouchComponent(): React.JSX.Element {
   return (
-    <Container
+    <Box
       as={motion.div}
-      variants={staggeredContainer(0.1, 0.1)}
-      viewport={{ once: true, amount: 0.25 }}
+      variants={fadeInTransition("up", "tween", 0, 0.4)}
+      viewport={{ once: true, amount: 0.3 }}
       whileInView="show"
       initial="hidden"
       maxWidth="75rem"
       width="full"
       marginX="auto"
-      position="relative"
-      paddingTop={24}
-      paddingX={8}
-      paddingBottom={8}
+      paddingX={4}
+      paddingY={{ base: "4rem", lg: "6rem" }}
     >
-      {/* Get In Touch Box Container */}
-      <Box
-        as={motion.div}
-        variants={slideInTransition("right", "tween", 0, 0.5)}
-        backgroundColor="card"
-        backdropFilter="blur(16px)"
-        borderWidth="1px"
+      <Flex
+        direction={{ base: "column", md: "row" }}
+        justifyContent="space-between"
+        alignItems={{ base: "start", md: "center" }}
+        gap={6}
+        borderTopWidth="1px"
+        borderBottomWidth="1px"
         borderColor="border"
-        borderRadius="2xl"
-        width="full"
-        position="relative"
-        overflow="hidden"
-        _before={{
-          content: '""',
-          position: "absolute",
-          inset: 0,
-          bgGradient: "linear(120deg, rgba(124,58,237,0.18), transparent 40%, rgba(34,211,238,0.15))",
-          pointerEvents: "none",
-        }}
-        transition="all 300ms"
-        _hover={{
-          boxShadow: "glow",
-        }}
+        paddingY={{ base: 8, md: 10 }}
       >
-        <TerminalTitleBar title="~/hire_me.sh — zsh" />
+        <Box>
+          <Text
+            fontSize="xs"
+            color="secondary"
+            marginBottom={2}
+          >
+            # next
+          </Text>
+          <Text
+            fontSize={{ base: "1.5rem", md: "2rem" }}
+            fontWeight="600"
+            lineHeight="1.2"
+          >
+            Have a project in mind?
+          </Text>
+        </Box>
 
-        {/* Get In Touch Content Container */}
-        <Flex
-          paddingY="3rem"
-          paddingX={{ base: "2rem", md: "5rem" }}
-          direction={{ base: "column", md: "row" }}
-          justifyContent={{ base: "center", md: "space-between" }}
-          alignItems="center"
+        <PrimaryButton
+          href="/#contact"
+          variant="solid"
+          flexShrink={0}
         >
-          {/* Get In Touch Text Contant Container */}
-
-          <Box
-            textTransform="uppercase"
-            fontFamily="mono"
-            lineHeight="3.75rem"
-            textAlign={{ base: "center", md: "start" }}
-            marginBottom={{ base: 8, md: 0 }}
-          >
-            <Text
-              as={motion.h4}
-              variants={textVariantTransition(1)}
-              fontWeight="light"
-              lineHeight={5}
-              fontSize={{ base: "1em", lg: "1.2em" }}
-            >
-              $ echo &quot;Let&apos;s Talk&quot;
-            </Text>
-            <Text
-              as={motion.h3}
-              variants={textVariantTransition(1.1)}
-              fontSize={{ base: "2em", lg: "2.3em" }}
-            >
-              About Your
-            </Text>
-            <Text
-              as={motion.h2}
-              variants={textVariantTransition(1.2)}
-              fontWeight="bold"
-              bgClip="text"
-              opacity="0.9"
-              bgGradient="linear(to-r, #22d3ee, #a78bfa, #f472b6)"
-              fontSize={{ base: "3em", lg: "4.2em" }}
-            >
-              Next Project
-            </Text>
-          </Box>
-
-          {/* Get In Touch Button */}
-          <Box
-            as={motion.div}
-            variants={fadeInTransition("up", "tween", 0, 1.3)}
-          >
-            <PrimaryButton
-              href="/#contact"
-              variant="solid"
-              paddingX="2.5rem"
-              paddingY="1.5rem"
-              borderWidth="2px"
-              borderColor="transparent"
-              rightIcon={<FaPaperPlane />}
-              _hover={{
-                backgroundColor: "transparent",
-                borderColor: "primary",
-                color: "primary",
-              }}
-            >
-              Get In Touch
-            </PrimaryButton>
-          </Box>
-        </Flex>
-      </Box>
-    </Container>
+          start a conversation →
+        </PrimaryButton>
+      </Flex>
+    </Box>
   );
 }

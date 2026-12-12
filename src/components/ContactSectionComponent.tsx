@@ -2,8 +2,7 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import { AbsoluteCenter, Box, Container, Divider, Flex, FormControl, FormErrorMessage, FormLabel, Grid, GridItem, Input, Text, Textarea } from "@chakra-ui/react";
 import { Formik, Form, Field, type FieldAttributes } from "formik";
-import { FaPaperPlane } from "react-icons/fa";
-import { SectionDescription, SectionSubtitle, SectionTitle, ContactCard, PrimaryButton, TerminalPrompt, TerminalWindow } from "@/fragments";
+import { SectionDescription, SectionSubtitle, SectionTitle, ContactCard, PrimaryButton, TerminalWindow } from "@/fragments";
 import { contactCardList } from "@/constants";
 import { fadeInTransition, staggeredContainer, validateFormSchema } from "@/utils";
 import { sendEmail } from "@/services/sendEmail"; // pastikan path yang benar
@@ -36,8 +35,7 @@ function ContactSectionComponent(): React.JSX.Element {
     <Box
       as="section"
       id="contact"
-      paddingTop="10rem"
-      paddingBottom="6rem"
+      paddingY={{ base: "4rem", lg: "6rem" }}
       width="100vw"
     >
       {/* Contact Section Title */}
@@ -50,7 +48,7 @@ function ContactSectionComponent(): React.JSX.Element {
         viewport={{ once: true }}
         whileInView="show"
         initial="hidden"
-        maxWidth={{ base: "container.lg", lg: "75rem" }}
+        maxWidth={{ base: "container.lg", xl: "75rem" }}
       >
         {/* Contact Section Subtitle & Description */}
         <Flex
@@ -59,17 +57,15 @@ function ContactSectionComponent(): React.JSX.Element {
           direction="column"
           rowGap={{ base: 3, lg: 5 }}
         >
-          <SectionSubtitle>Feel Free To Contact Me📨</SectionSubtitle>
-          <SectionDescription>I&apos;m always open to discussing product design, collaborating work or partnerships. Just contact me with this media below</SectionDescription>
+          <SectionSubtitle>Say hello</SectionSubtitle>
+          <SectionDescription marginTop={3}>Open to work, collaborations and questions. Pick a channel or use the form.</SectionDescription>
         </Flex>
 
         {/* Contact Section Contact Card Content */}
         <Grid
           templateColumns={{ base: "1fr", md: "repeat(2, 1fr)", lg: "repeat(3, 1fr)" }}
           gap={6}
-          width={{ base: "90%", lg: "100%" }}
-          marginX={{ base: "auto", lg: 0 }}
-          marginTop={12}
+          marginTop={10}
         >
           {contactCardList.map(
             ({ title, contactVia, contactLink, cardIcon }, index): React.ReactNode => (
@@ -93,15 +89,13 @@ function ContactSectionComponent(): React.JSX.Element {
         <Box
           position="relative"
           marginY={10}
-          width={{ base: "90%", lg: "100%" }}
-          marginX={{ base: "auto", lg: 0 }}
         >
-          <Divider />
+          <Divider borderColor="border" />
           <AbsoluteCenter
             backgroundColor="background"
             paddingX={4}
           >
-            <Text fontFamily="mono" color="secondary">or</Text>
+            <Text fontSize="xs" color="secondary">or</Text>
           </AbsoluteCenter>
         </Box>
 
@@ -114,17 +108,9 @@ function ContactSectionComponent(): React.JSX.Element {
           {({ isSubmitting, isValid }): React.ReactNode => (
             <Form>
               <TerminalWindow
-                title="~/contact/send_message.sh — bash"
-                width={{ base: "90%", lg: "100%" }}
-                marginX={{ base: "auto", lg: 0 }}
+                title="~/contact — new message"
                 bodyProps={{ padding: { base: 5, md: 8 } }}
               >
-              <Box marginBottom={6}>
-                <TerminalPrompt
-                  command="./send_message.sh --interactive"
-                  path="~/contact"
-                />
-              </Box>
               <Grid
                 templateColumns={{ base: "1fr", lg: "repeat(2, 1fr)" }}
                 gap={6}
@@ -137,13 +123,12 @@ function ContactSectionComponent(): React.JSX.Element {
                       isInvalid={form.errors.first_name && form.touched.first_name}
                       isRequired
                     >
-                      <FormLabel fontFamily="mono" fontSize="sm" color="accent">$ Your First Name</FormLabel>
+                      <FormLabel fontSize="xs" color="secondary" fontWeight="normal">first name</FormLabel>
                       <Input
                         id="first_name"
-                        placeholder="Your First Name. Example: John"
+                        placeholder="John"
                         borderWidth="1px"
-                        paddingY={6}
-                        fontFamily="mono"
+                        paddingY={5}
                         paddingX={4}
                         borderColor="border"
                         backgroundColor="card"
@@ -157,9 +142,9 @@ function ContactSectionComponent(): React.JSX.Element {
                           borderColor: "accent",
                         }}
                         _invalid={{
-                          borderColor: "red.300",
+                          borderColor: "red.400",
                           _hover: {
-                            borderColor: "red.300",
+                            borderColor: "red.400",
                           },
                         }}
                         {...field}
@@ -177,13 +162,12 @@ function ContactSectionComponent(): React.JSX.Element {
                       isInvalid={form.errors.last_name && form.touched.last_name}
                       isRequired
                     >
-                      <FormLabel fontFamily="mono" fontSize="sm" color="accent">$ Your Last Name</FormLabel>
+                      <FormLabel fontSize="xs" color="secondary" fontWeight="normal">last name</FormLabel>
                       <Input
                         id="last_name"
-                        placeholder="Your Last Name. Example: Doe"
+                        placeholder="Doe"
                         borderWidth="1px"
-                        paddingY={6}
-                        fontFamily="mono"
+                        paddingY={5}
                         paddingX={4}
                         borderColor="border"
                         backgroundColor="card"
@@ -196,9 +180,9 @@ function ContactSectionComponent(): React.JSX.Element {
                           borderColor: "accent",
                         }}
                         _invalid={{
-                          borderColor: "red.300",
+                          borderColor: "red.400",
                           _hover: {
-                            borderColor: "red.300",
+                            borderColor: "red.400",
                           },
                         }}
                         {...field}
@@ -216,13 +200,12 @@ function ContactSectionComponent(): React.JSX.Element {
                       isInvalid={form.errors.email && form.touched.email}
                       isRequired
                     >
-                      <FormLabel fontFamily="mono" fontSize="sm" color="accent">$ Your Email.</FormLabel>
+                      <FormLabel fontSize="xs" color="secondary" fontWeight="normal">email</FormLabel>
                       <Input
                         id="email"
-                        placeholder="Your Email. Example: johndoe@gmail.com"
+                        placeholder="john@example.com"
                         borderWidth="1px"
-                        paddingY={6}
-                        fontFamily="mono"
+                        paddingY={5}
                         paddingX={4}
                         borderColor="border"
                         backgroundColor="card"
@@ -236,9 +219,9 @@ function ContactSectionComponent(): React.JSX.Element {
                           borderColor: "accent",
                         }}
                         _invalid={{
-                          borderColor: "red.300",
+                          borderColor: "red.400",
                           _hover: {
-                            borderColor: "red.300",
+                            borderColor: "red.400",
                           },
                         }}
                         {...field}
@@ -256,13 +239,12 @@ function ContactSectionComponent(): React.JSX.Element {
                       isInvalid={form.errors.subject && form.touched.subject}
                       isRequired
                     >
-                      <FormLabel fontFamily="mono" fontSize="sm" color="accent">$ Your Subject</FormLabel>
+                      <FormLabel fontSize="xs" color="secondary" fontWeight="normal">subject</FormLabel>
                       <Input
                         id="subject"
-                        placeholder="Your Subject. Example: Hey, I Wanna Collaborate"
+                        placeholder="Project enquiry"
                         borderWidth="1px"
-                        paddingY={6}
-                        fontFamily="mono"
+                        paddingY={5}
                         paddingX={4}
                         borderColor="border"
                         backgroundColor="card"
@@ -275,9 +257,9 @@ function ContactSectionComponent(): React.JSX.Element {
                           borderColor: "accent",
                         }}
                         _invalid={{
-                          borderColor: "red.300",
+                          borderColor: "red.400",
                           _hover: {
-                            borderColor: "red.300",
+                            borderColor: "red.400",
                           },
                         }}
                         {...field}
@@ -296,13 +278,12 @@ function ContactSectionComponent(): React.JSX.Element {
                       isRequired
                       gridColumn={{ base: "1 / -1", lg: "span 2" }}
                     >
-                      <FormLabel fontFamily="mono" fontSize="sm" color="accent">$ Your Message</FormLabel>
+                      <FormLabel fontSize="xs" color="secondary" fontWeight="normal">message</FormLabel>
                       <Textarea
                         id="message"
-                        placeholder="Your Message. Example: Hi, I want to collaborate with you on a new project..."
+                        placeholder="What are you working on?"
                         borderWidth="1px"
-                        paddingY={6}
-                        fontFamily="mono"
+                        paddingY={5}
                         paddingX={4}
                         borderColor="border"
                         backgroundColor="card"
@@ -316,9 +297,9 @@ function ContactSectionComponent(): React.JSX.Element {
                           borderColor: "accent",
                         }}
                         _invalid={{
-                          borderColor: "red.300",
+                          borderColor: "red.400",
                           _hover: {
-                            borderColor: "red.300",
+                            borderColor: "red.400",
                           },
                         }}
                         {...field}
@@ -330,7 +311,7 @@ function ContactSectionComponent(): React.JSX.Element {
               </Grid>
 
               <Flex
-                justifyContent="center"
+                justifyContent="flex-start"
                 marginTop={8}
                 as={motion.div}
                 variants={fadeInTransition("up", "tween", 0.2, 1)}
@@ -339,12 +320,10 @@ function ContactSectionComponent(): React.JSX.Element {
                   type="submit"
                   variant="solid"
                   paddingX={8}
-                  fontFamily="mono"
                   isLoading={isSubmitting}
                   isDisabled={!isValid || isSubmitting}
-                  rightIcon={<FaPaperPlane />}
                 >
-                  ./send --now
+                  send message
                 </PrimaryButton>
               </Flex>
               </TerminalWindow>

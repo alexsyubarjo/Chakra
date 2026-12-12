@@ -1,59 +1,48 @@
 import * as React from "react";
-import { Box, Flex, Heading } from "@chakra-ui/react";
-import { web3Gradient } from "@/styles";
-import { TerminalPrompt } from "./TerminalWindow";
+import { Box, Container, Flex, Heading, Text } from "@chakra-ui/react";
+import { navigationLinkList } from "@/constants";
 
 type SectionTitleProps = {
   title: string;
 };
 
+// "02  My Skills ───────────" with the index taken from the nav order.
 export default function SectionTitle({ title }: SectionTitleProps): React.JSX.Element {
-  const slug: string = title.toLowerCase().replace(/\s+/g, "_");
+  const index: number = navigationLinkList.findIndex(({ title: navTitle }) => title.toLowerCase().includes(navTitle.toLowerCase()));
 
   return (
-    <Box
-      textAlign="center"
-      marginBottom={{ base: 6, lg: 10 }}
+    <Container
+      maxWidth={{ base: "container.lg", xl: "75rem" }}
+      marginBottom={{ base: 8, lg: 12 }}
     >
-      {/* Shell prompt */}
       <Flex
-        display="inline-flex"
-        paddingX={4}
-        paddingY={1.5}
-        borderRadius="md"
-        borderWidth="1px"
-        borderColor="border"
-        backgroundColor="card"
-        backdropFilter="blur(10px)"
-        marginBottom={4}
+        alignItems="baseline"
+        columnGap={4}
       >
-        <TerminalPrompt
-          command={`cd ./${slug}`}
-          cursor
-        />
-      </Flex>
+        {index >= 0 && (
+          <Text
+            color="primary"
+            fontSize="sm"
+          >
+            {String(index).padStart(2, "0")}
+          </Text>
+        )}
 
-      <Heading
-        as="h2"
-        fontFamily="mono"
-        fontSize={{ base: "2.25em", lg: "3em" }}
-        fontWeight="bold"
-        letterSpacing="-0.02em"
-      >
-        <Box
-          as="span"
-          color="accent"
-        >
-          ~/
-        </Box>
-        <Box
-          as="span"
-          bgGradient={web3Gradient}
-          backgroundClip="text"
+        <Heading
+          as="h2"
+          fontSize={{ base: "1.75rem", lg: "2.25rem" }}
+          flexShrink={0}
         >
           {title}
-        </Box>
-      </Heading>
-    </Box>
+        </Heading>
+
+        <Box
+          flex={1}
+          height="1px"
+          backgroundColor="border"
+          alignSelf="center"
+        />
+      </Flex>
+    </Container>
   );
 }

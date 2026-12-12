@@ -1,155 +1,76 @@
 import * as React from "react";
 import Link from "next/link";
-import { Box, Card, CardBody, CardFooter, Flex, Heading, Image, Text } from "@chakra-ui/react";
-import { BiTime } from "react-icons/bi";
-import { BsArrowRight } from "react-icons/bs";
-import PrimaryButton from "./PrimaryButton";
+import { Card, Flex, Heading, Image, Text } from "@chakra-ui/react";
 import { TerminalTitleBar } from "./TerminalWindow";
 import type { Blog } from "@/types";
 
 type BlogCardProps = Blog;
 
-export default function BlogCard({ slug, title, description, thumbnailImage, categories, uploadedAt, author: { profileImage, name } }: BlogCardProps): React.JSX.Element {
-  const formattedUploadedAt: string = uploadedAt.toLocaleString("en-US", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+export default function BlogCard({ slug, title, description, thumbnailImage, categories, uploadedAt, author: { name } }: BlogCardProps): React.JSX.Element {
+  const formattedUploadedAt: string = new Date(uploadedAt).toISOString().slice(0, 10);
 
   return (
     <Card
-      backgroundColor="card"
-      backdropFilter="blur(16px)"
-      borderWidth="1px"
-      borderColor="border"
+      as={Link}
+      href={`/blog/${slug}`}
       role="group"
-      overflow="hidden"
-      transition="all 300ms"
-      _hover={{
-        boxShadow: "glow",
-      }}
+      height="100%"
+      transition="border-color 150ms"
+      _hover={{ borderColor: "secondary" }}
     >
-      <TerminalTitleBar title={`~/blog/${slug}.md`} />
+      <TerminalTitleBar
+        title={`~/blog/${slug}.md`}
+        meta={formattedUploadedAt}
+      />
 
-      <CardBody
-        display="flex"
-        flexDirection="column"
-        rowGap={5}
+      <Image
+        src={thumbnailImage}
+        alt=""
+        width="100%"
+        height="12rem"
+        objectFit="cover"
+        borderBottomWidth="1px"
+        borderColor="border"
+      />
+
+      <Flex
+        direction="column"
+        rowGap={3}
+        padding={5}
+        flex={1}
       >
-        <Box
-          overflow="hidden"
-          borderRadius="md"
+        <Text
+          fontSize="xs"
+          color="secondary"
         >
-          <Image
-            src={thumbnailImage}
-            alt="Blog Thumbnail Image"
-            transition="all 300ms"
-            style={{
-              objectFit: "cover",
-              height: "14rem",
-              width: "100%",
-            }}
-            _groupHover={{
-              transform: "scale(1.05)",
-            }}
-          />
-        </Box>
+          {categories.map(({ name: category }) => `#${category.toLowerCase()}`).join(" ")}
+        </Text>
 
-        <Flex
-          justifyContent="space-between"
-          alignItems="center"
+        <Heading
+          as="h4"
+          fontSize="lg"
+          _groupHover={{ color: "primary" }}
         >
-          <Flex
-            wrap="wrap"
-            alignItems="center"
-            gap={1}
-          >
-            {categories.map(
-              ({ name, color }, index): React.ReactNode => (
-                <Text
-                  key={`${categories} - ${index}`}
-                  color={color}
-                  fontSize="0.75rem"
-                  fontWeight="semibold"
-                >
-                  #{name}
-                </Text>
-              )
-            )}
-          </Flex>
-
-          <Text
-            color="secondary"
-            fontSize="0.75rem"
-            display="inline-flex"
-            alignItems="center"
-            columnGap={1}
-          >
-            <BiTime /> {formattedUploadedAt}
-          </Text>
-        </Flex>
-
-        <Link href={`/blog/${slug}`}>
-          <Heading
-            size="md"
-            fontSize="1.25rem"
-            transition="all 300ms"
-            _hover={{
-              color: "primary",
-            }}
-          >
-            {title}
-          </Heading>
-        </Link>
+          {title}
+        </Heading>
 
         <Text
           color="secondary"
+          fontSize="sm"
           noOfLines={2}
         >
           {description[0]}
         </Text>
-      </CardBody>
 
-      <CardFooter
-        alignItems="center"
-        justifyContent="space-between"
-      >
-        <Flex
-          alignItems="center"
-          columnGap={2}
+        <Text
+          marginTop="auto"
+          paddingTop={2}
+          fontSize="xs"
+          color="secondary"
         >
-          <Image
-            src={profileImage}
-            alt={name}
-            height={12}
-            width={12}
-            borderRadius="full"
-            style={{
-              objectFit: "cover",
-            }}
-          />
-
-          <Box>
-            <Text fontWeight="semibold">{name}</Text>
-            <Text
-              fontSize="0.75rem"
-              color="secondary"
-            >
-              Author
-            </Text>
-          </Box>
-        </Flex>
-
-        <PrimaryButton
-          href={`/blog/${slug}`}
-          variant="solid"
-          fontSize="0.75rem"
-          fontFamily="mono"
-          rightIcon={<BsArrowRight fontSize="1rem" />}
-        >
-          cat post.md
-        </PrimaryButton>
-      </CardFooter>
+          by {name}
+        </Text>
+      </Flex>
     </Card>
   );
 }

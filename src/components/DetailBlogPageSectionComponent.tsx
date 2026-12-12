@@ -185,8 +185,6 @@ export default function DetailBlogPageSectionComponent({ blog, otherBlog }: Deta
         {/* Detail Blog Page Section Sidebar */}
         <GridItem
           area="aside"
-          backgroundColor="card"
-          backdropFilter="blur(16px)"
           borderWidth="1px"
           borderColor="border"
           borderRadius="xl"

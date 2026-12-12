@@ -1,84 +1,75 @@
 import * as React from "react";
 import Image from "next/image";
-import { Box, Flex, Heading, Text } from "@chakra-ui/react";
-import TerminalWindow, { TerminalPrompt } from "./TerminalWindow";
+import { Flex, Grid, Text } from "@chakra-ui/react";
 import type { WorkExperience } from "@/types";
 
 type WorkExperienceCardProps = WorkExperience;
 
+// One log entry: years on the left, role / company / description on the right.
 export default function WorkExperienceCard({ jobDesk, companyName, years, jobStatus, jobDescription, techStack }: WorkExperienceCardProps): React.JSX.Element {
   return (
-    <TerminalWindow
-      title={`~/work/${companyName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.log`}
-      height={{ base: "100%", sm: "25rem" }}
-      bodyProps={{ padding: { base: 6, md: 8 } }}
+    <Grid
+      templateColumns={{ base: "1fr", md: "11rem 1fr" }}
+      gap={{ base: 2, md: 6 }}
+      paddingY={6}
+      borderBottomWidth="1px"
+      borderColor="border"
+      _last={{ borderBottomWidth: 0, paddingBottom: 0 }}
+      _first={{ paddingTop: 0 }}
     >
-      <Box marginBottom={4}>
-        <TerminalPrompt
-          command={`cat ${jobDesk.toLowerCase().replace(/[^a-z0-9]+/g, "_")}.log`}
-          path="~/work"
-        />
-      </Box>
+      <Text
+        fontSize="sm"
+        color="primary"
+      >
+        {years}
+      </Text>
+
       <Flex
         direction="column"
-        rowGap={4}
+        rowGap={2}
       >
-        <Flex
-          direction="column"
-          rowGap={2}
-        >
-          <Heading letterSpacing="-0.02em">{jobDesk}</Heading>
-          <Text
-            fontWeight="semibold"
-            color="primary"
-            display="inline-flex"
-            columnGap={1}
-          >
-            {companyName}{" "}
-            <Text
-              as="span"
-              color="secondary"
-              fontWeight="medium"
-            >
-              {" "}
-              | {jobStatus}
-            </Text>
-          </Text>
-        </Flex>
-
-        <Flex
-          alignItems="center"
-          columnGap={4}
-          marginTop={2}
-        >
-          {techStack.map(
-            (imageUrl, index): React.ReactNode => (
-              <Image
-                key={`${imageUrl} - ${index}`}
-                src={imageUrl}
-                alt="Tech Stack Icon"
-                width={28}
-                height={28}
-              />
-            )
-          )}
-        </Flex>
-
         <Text
-          fontFamily="mono"
-          fontSize="sm"
-          color="accent"
+          as="h4"
+          fontSize="lg"
+          fontWeight="600"
         >
-          ⛓ since {years}
+          {jobDesk}
         </Text>
 
         <Text
-          textAlign="justify"
+          fontSize="sm"
           color="secondary"
+        >
+          {companyName} · {jobStatus.toLowerCase()}
+        </Text>
+
+        <Text
+          maxWidth="44rem"
+          marginTop={1}
         >
           {jobDescription}
         </Text>
+
+        {techStack.length > 0 && (
+          <Flex
+            alignItems="center"
+            columnGap={3}
+            marginTop={2}
+          >
+            {techStack.map(
+              (imageUrl, index): React.ReactNode => (
+                <Image
+                  key={`${imageUrl} - ${index}`}
+                  src={imageUrl}
+                  alt=""
+                  width={20}
+                  height={20}
+                />
+              )
+            )}
+          </Flex>
+        )}
       </Flex>
-    </TerminalWindow>
+    </Grid>
   );
 }
